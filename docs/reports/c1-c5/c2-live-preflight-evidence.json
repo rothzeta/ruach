@@ -1,0 +1,199 @@
+{
+  "task": "C2-LIVE-PREFLIGHT-01",
+  "probeLabel": "c2-linked-launch-preflight-01",
+  "sourceRevision": "4c5defcd13691f9b6754fd0c9bc3fde311e45061",
+  "receiptState": {
+    "wrapperOk": true,
+    "awaitingInput": true,
+    "readyFalse": true,
+    "awaitingUserInput": true,
+    "recordedBlocked": true,
+    "recordedLaunchPending": true,
+    "recordedSequenceMatchesAssigned": true,
+    "namedTargetMatches": true,
+    "namedPaneMatches": true,
+    "namedWorkspaceMatches": true,
+    "authoritativeNativeIdentityPresent": false,
+    "nativeIdentityLookupPerformed": false
+  },
+  "selection": {
+    "kindMatches": true,
+    "modelMatches": true,
+    "inherit": true,
+    "effortDoesNotAddFlag": true,
+    "versionReceiptMatches": true,
+    "canonicalRoleHash": "750eb21d2dc8e11bd7008207fba8d88d5744b789f7d646d939b50c1657db4376",
+    "canonicalRoleHashMatches": true,
+    "canonicalRolePathMatches": true,
+    "resourcesMatch": true
+  },
+  "transport": {
+    "payloadSha256": "dc4e63100cbba9e20ec8773816ae8c2713bcb4096af7936297f68d872c6cb7e1",
+    "executionHashMatches": true,
+    "noncePresent": true,
+    "nonceMatches": true,
+    "argvLength": 5,
+    "preparedFourLiteralValuesMatch": true,
+    "recordedForegroundReceiptPidMatches": true,
+    "recordedArgvMatches": true,
+    "recordedCwdMatches": true,
+    "bootstrapScriptMatchesAcceptedPattern": true,
+    "setupScriptMatchesAcceptedPattern": true,
+    "nativeLaunchHelperMatchesAcceptedRevision": true,
+    "modes": {
+      "root": "700",
+      "bootstrap": "700",
+      "bootstrap/agy": "700",
+      "bootstrap/argv.json": "600",
+      "bootstrap/executed.json": "600",
+      "bootstrap/setup.sh": "600",
+      ".agents": "700",
+      ".agents/rules": "700",
+      ".agents/skills": "700",
+      ".agents/rules/ruach-scout.md": "600"
+    }
+  },
+  "overlay": {
+    "ruleSha256": "f6ddf46f067a3f21fd57b79c0952771c730aaefe6dd9eb916f1c1d00ee8ab7f4",
+    "exactRuleMatches": true,
+    "alwaysOn": true,
+    "sourceIncludeMatches": true,
+    "sourceReferenceContextMatches": true,
+    "workflowBodyProhibitionPresent": true,
+    "expandedPerFileBytesConservative": 2034,
+    "underPerFileCap": true,
+    "aggregateBudgetAndActualInliningProved": false,
+    "technicalLinks": [
+      {
+        "name": "ruach-changelog",
+        "isSymlink": true,
+        "targetIsCanonical": true,
+        "frontmatterNameMatches": true,
+        "workflowName": false,
+        "sourceRevisionMatches": true
+      },
+      {
+        "name": "ruach-debugging",
+        "isSymlink": true,
+        "targetIsCanonical": true,
+        "frontmatterNameMatches": true,
+        "workflowName": false,
+        "sourceRevisionMatches": true
+      },
+      {
+        "name": "ruach-handoff",
+        "isSymlink": true,
+        "targetIsCanonical": true,
+        "frontmatterNameMatches": true,
+        "workflowName": false,
+        "sourceRevisionMatches": true
+      },
+      {
+        "name": "ruach-harness-eval",
+        "isSymlink": true,
+        "targetIsCanonical": true,
+        "frontmatterNameMatches": true,
+        "workflowName": false,
+        "sourceRevisionMatches": true
+      },
+      {
+        "name": "ruach-herdr",
+        "isSymlink": true,
+        "targetIsCanonical": true,
+        "frontmatterNameMatches": true,
+        "workflowName": false,
+        "sourceRevisionMatches": true
+      },
+      {
+        "name": "ruach-librarian",
+        "isSymlink": true,
+        "targetIsCanonical": true,
+        "frontmatterNameMatches": true,
+        "workflowName": false,
+        "sourceRevisionMatches": true
+      },
+      {
+        "name": "ruach-runtime-testing",
+        "isSymlink": true,
+        "targetIsCanonical": true,
+        "frontmatterNameMatches": true,
+        "workflowName": false,
+        "sourceRevisionMatches": true
+      },
+      {
+        "name": "ruach-simplification",
+        "isSymlink": true,
+        "targetIsCanonical": true,
+        "frontmatterNameMatches": true,
+        "workflowName": false,
+        "sourceRevisionMatches": true
+      },
+      {
+        "name": "ruach-testing",
+        "isSymlink": true,
+        "targetIsCanonical": true,
+        "frontmatterNameMatches": true,
+        "workflowName": false,
+        "sourceRevisionMatches": true
+      }
+    ],
+    "suppliedWorkflowLinks": 0
+  },
+  "project": {
+    "receiptLinked": true,
+    "receiptWorktreeCreated": true,
+    "receiptCwdMatches": true,
+    "headMatches": true,
+    "branchMatches": true,
+    "trackedFilesUnchanged": true,
+    "sourceRoleMatchesAcceptedRevision": true,
+    "sourceAGENTSMatchesAcceptedRevision": true,
+    "workerAGENTSMatchesAcceptedRevision": true
+  },
+  "currentProcess": {
+    "inspected": true,
+    "exeRealpathMatchesPayload": true,
+    "binarySha256": "40349135371a8ed1f1af1e9f8b741de99174ae9fce6380b96c2d1f543480af7a",
+    "binaryMatchesAccepted147": true,
+    "cwdMatches": true,
+    "argvMatchesPayload": true,
+    "fourLiteralValuesMatch": true,
+    "groupMatchesExecutionReceipt": true,
+    "pathMatchesPayload": true,
+    "explicitForwardedEnvironment": [
+      {
+        "key": "HOME",
+        "matches": true
+      },
+      {
+        "key": "PATH",
+        "matches": true
+      }
+    ],
+    "unexpectedForwardedKeyCount": 0,
+    "notExplicitlyForwarded": [
+      "CODEX_HOME",
+      "CLAUDE_CONFIG_DIR"
+    ]
+  },
+  "holds": [
+    "Owner trust question remains outside this read-only audit.",
+    "Authoritative native identity is absent from the supplied metadata; no ID lookup or guess is permitted.",
+    "Actual role inlining, native skill source precedence, user context and inherit effect remain unproved.",
+    "No model turn, brief, READY or advisory handoff is validated."
+  ],
+  "helper": {
+    "boundSeconds": 120,
+    "exit": 0,
+    "newNativeInvocation": false,
+    "nativeInputSent": false,
+    "trustAnswered": false,
+    "processOrSessionEnumeration": false,
+    "authoritativeIdentityLookup": false
+  },
+  "receiptSha256": {
+    "launch": "12d8982c4c64b05522391d2ff907a0f032e8db8a1d2d5b1cdfec2fa329e5009c",
+    "blocked": "206fcb410810783c003dcfc90c29b3e31743bbcc21745a6e997d7a5691e20839",
+    "process": "a7dc532d8cd847a0ff5bc9bd01b9d3b1ae488311b94379a9a9b3be915b36e015"
+  }
+}
