@@ -16,9 +16,8 @@
     "boundSeconds": 120,
     "exit": 124,
     "reason": "External timeout expired; native process exited and printed own conversation identity. No process retained.",
-    "languageServerPid": 630098,
     "languageServerAbsentAfterExit": true,
-    "shutdownLog": "/home/metatron/.gemini/antigravity-cli/log/cli-20261025_211010.log"
+    "shutdownEvidenceReference": "release-provenance-private.json"
   },
   "inference": {
     "userPrompt": "/rules/skills",
@@ -35,7 +34,6 @@
     "retry": false
   },
   "composition": {
-    "conversationId": "1c6c02ca-e2ea-4871-9072-cf73663d16bb",
     "source": "own native conversation SQLite gen_metadata idx 0 data",
     "wirePath": "1[4].1[0]",
     "caveat": "Numeric protobuf path recovered locally; schema/version is not a supported adapter API.",
@@ -116,7 +114,9 @@
         "utf16Offset": -1
       }
     ],
-    "technicalRealpath": "/opt/dev/ruach/skills/ruach-handoff/SKILL.md"
+    "technicalRealpath": "/opt/dev/ruach/skills/ruach-handoff/SKILL.md",
+    "probeLabel": "c2-composition-probe-01",
+    "privateSnapshotReference": "native-conversation.db"
   },
   "skills": {
     "skillsSectionBytes": 2311,
