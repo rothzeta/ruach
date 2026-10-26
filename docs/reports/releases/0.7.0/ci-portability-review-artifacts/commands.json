@@ -1,0 +1,245 @@
+{
+  "raw_logs": "$REVIEW is /tmp/ruach-070-ci-review-fHOSrG; all full original streams remain there.",
+  "receipts": [
+    {
+      "name": "archive",
+      "argv": [
+        "git",
+        "archive",
+        "--format=tar",
+        "--output=$REVIEW/source-9ab.tar",
+        "9ab0f940ea51c56c60d26a0a1ac7e6da37d500d6"
+      ],
+      "cwd": "/opt/dev/ruach-worktrees/c17-release-review",
+      "started": "2026-10-26T12:00:18.745Z",
+      "ended": "2026-10-26T12:00:18.832Z",
+      "exit": 0,
+      "signal": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "check",
+      "argv": [
+        "just",
+        "check"
+      ],
+      "cwd": "$REVIEW/source-9ab",
+      "started": "2026-10-26T12:00:19.221Z",
+      "ended": "2026-10-26T12:00:19.586Z",
+      "exit": 0,
+      "signal": null,
+      "stdout_sha256": "1c89d2caac0c6f4b73d33c952fb5f99b2b9701841bc10383ecbbbb6afba288b5",
+      "stderr_sha256": "9296ffc1b66f3a7175b15d5f9901ca79e02bf8118f7939fef138055c03ac7125"
+    },
+    {
+      "name": "delivery-ancestry",
+      "argv": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "e37645b11ea012f98b213f6eddc38b513cb9248c",
+        "9ab0f940ea51c56c60d26a0a1ac7e6da37d500d6"
+      ],
+      "cwd": "/opt/dev/ruach-worktrees/c17-release-review",
+      "started": "2026-10-26T12:09:05.118Z",
+      "ended": "2026-10-26T12:09:05.120Z",
+      "exit": 0,
+      "signal": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "diff-check",
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "22b450388c0f12a0a7766a25f4337e4a474a8a4b",
+        "9ab0f940ea51c56c60d26a0a1ac7e6da37d500d6"
+      ],
+      "cwd": "/opt/dev/ruach-worktrees/c17-release-review",
+      "started": "2026-10-26T12:07:22.389Z",
+      "ended": "2026-10-26T12:07:22.394Z",
+      "exit": 0,
+      "signal": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "extract",
+      "argv": [
+        "tar",
+        "-xf",
+        "$REVIEW/source-9ab.tar",
+        "-C",
+        "$REVIEW/source-9ab"
+      ],
+      "cwd": "/opt/dev/ruach-worktrees/c17-release-review",
+      "started": "2026-10-26T12:00:18.854Z",
+      "ended": "2026-10-26T12:00:18.890Z",
+      "exit": 0,
+      "signal": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "handoff-final",
+      "argv": [
+        "bun",
+        "/opt/dev/ruach/skills/ruach-handoff/scripts/validate.ts",
+        "docs/reports/releases/0.7.0/ci-portability-review.md",
+        "--repo",
+        "/opt/dev/ruach-worktrees/c17-release-review"
+      ],
+      "cwd": "/opt/dev/ruach-worktrees/c17-release-review",
+      "started": "2026-10-26T12:11:31.294Z",
+      "ended": "2026-10-26T12:11:31.388Z",
+      "exit": 0,
+      "signal": null,
+      "stdout_sha256": "114a743c08af982b3848ac199aaa3d927ead1a769b30621e8d9d6af47c3db01a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "handoff",
+      "argv": [
+        "bun",
+        "/opt/dev/ruach/skills/ruach-handoff/scripts/validate.ts",
+        "docs/reports/releases/0.7.0/ci-portability-review.md",
+        "--repo",
+        "/opt/dev/ruach-worktrees/c17-release-review"
+      ],
+      "cwd": "/opt/dev/ruach-worktrees/c17-release-review",
+      "started": "2026-10-26T12:09:05.370Z",
+      "ended": "2026-10-26T12:09:05.460Z",
+      "exit": 0,
+      "signal": null,
+      "stdout_sha256": "114a743c08af982b3848ac199aaa3d927ead1a769b30621e8d9d6af47c3db01a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "independent-audit",
+      "argv": [
+        "bun",
+        "$REVIEW/audit.ts"
+      ],
+      "cwd": "/opt/dev/ruach-worktrees/c17-release-review",
+      "started": "2026-10-26T12:04:07.583Z",
+      "ended": "2026-10-26T12:04:09.657Z",
+      "exit": 0,
+      "signal": null,
+      "stdout_sha256": "c873347849e179cb37e32fea98f516ce3e8315ae33bb01c61c7fbf012974ef5e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "public-check",
+      "argv": [
+        "bun",
+        "$REVIEW/source-9ab/scripts/check.ts"
+      ],
+      "cwd": "$REVIEW/foreign",
+      "started": "2026-10-26T12:00:18.968Z",
+      "ended": "2026-10-26T12:00:19.028Z",
+      "exit": 0,
+      "signal": null,
+      "stdout_sha256": "1c89d2caac0c6f4b73d33c952fb5f99b2b9701841bc10383ecbbbb6afba288b5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "release",
+      "argv": [
+        "bun",
+        "run",
+        "release-check"
+      ],
+      "cwd": "$REVIEW/source-9ab",
+      "started": "2026-10-26T12:00:19.215Z",
+      "ended": "2026-10-26T12:00:19.265Z",
+      "exit": 0,
+      "signal": null,
+      "stdout_sha256": "9f242bc3b30b3488cba542e9d53b58724f570b13a53586ef251d1e4ce9930c00",
+      "stderr_sha256": "3b58f2e74a7474a1f4d798216f71d12bb0d8a48a543941efa0fd6f6087746cb2"
+    },
+    {
+      "name": "remote",
+      "argv": [
+        "git",
+        "ls-remote",
+        "origin",
+        "refs/heads/main",
+        "refs/tags/v0.7.0",
+        "refs/tags/v0.7.0^{}",
+        "refs/tags/ruach--v0.7.0",
+        "refs/tags/ruach--v0.7.0^{}"
+      ],
+      "cwd": "/opt/dev/ruach",
+      "started": "2026-10-26T12:00:20.579Z",
+      "ended": "2026-10-26T12:00:21.851Z",
+      "exit": 0,
+      "signal": null,
+      "stdout_sha256": "ffb636a7da7cfcf16acc9fb3756bde7f087e3c6fd51025adfe7479b5ca93625f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "scope-graph",
+      "argv": [
+        "bun",
+        "$REVIEW/scope.ts"
+      ],
+      "cwd": "/opt/dev/ruach-worktrees/c17-release-review",
+      "started": "2026-10-26T12:10:55.767Z",
+      "ended": "2026-10-26T12:10:55.821Z",
+      "exit": 0,
+      "signal": null,
+      "stdout_sha256": "5a316bbea2358769ac6a2063253bc6a893b1dc244329d6aa85f35e8a7b6aab01",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "scope",
+      "argv": [
+        "bun",
+        "$REVIEW/scope.ts"
+      ],
+      "cwd": "/opt/dev/ruach-worktrees/c17-release-review",
+      "started": "2026-10-26T12:09:05.482Z",
+      "ended": "2026-10-26T12:09:05.530Z",
+      "exit": 0,
+      "signal": null,
+      "stdout_sha256": "bedf1a6bae43e6968119a535fe05d40d43d0498a65505ebefa5670ded509fbf3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "staged-diff",
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "cwd": "/opt/dev/ruach-worktrees/c17-release-review",
+      "started": "2026-10-26T12:10:56.028Z",
+      "ended": "2026-10-26T12:10:56.031Z",
+      "exit": 0,
+      "signal": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "worker-handoff",
+      "argv": [
+        "bun",
+        "/opt/dev/ruach/skills/ruach-handoff/scripts/validate.ts",
+        "$REVIEW/source-9ab/docs/reports/c1-c5/ci-portability-fix-070.md",
+        "--repo",
+        "/opt/dev/ruach-worktrees/c17-release-review"
+      ],
+      "cwd": "/opt/dev/ruach-worktrees/c17-release-review",
+      "started": "2026-10-26T12:07:22.389Z",
+      "ended": "2026-10-26T12:07:22.478Z",
+      "exit": 0,
+      "signal": null,
+      "stdout_sha256": "f90d7d24c6dba4c26ff3836715eea21acaa8e4bd44fb7430947caa4a8dad8ee7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}
