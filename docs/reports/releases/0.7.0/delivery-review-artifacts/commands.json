@@ -1,0 +1,188 @@
+{
+  "raw_logs": "$REVIEW is /tmp/ruach-070-delivery-review-hCogrE; full original streams remain there.",
+  "receipts": [
+    {
+      "name": "ci-detail",
+      "argv": [
+        "gh",
+        "run",
+        "view",
+        "40314249964",
+        "--repo",
+        "rothzeta/ruach",
+        "--json",
+        "databaseId,headSha,headBranch,event,status,conclusion,jobs,url,createdAt,updatedAt"
+      ],
+      "cwd": "/opt/dev/ruach",
+      "started": "2026-10-26T11:40:39.987Z",
+      "ended": "2026-10-26T11:40:40.993Z",
+      "exit": 0,
+      "signal": null,
+      "stdout_sha256": "eb4007be51460187cc48f1672f2086f29939d3e7e0bf21ec964e3f2d922886e7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ci-log",
+      "argv": [
+        "gh",
+        "run",
+        "view",
+        "40314249964",
+        "--repo",
+        "rothzeta/ruach",
+        "--job",
+        "121542745177",
+        "--log-failed"
+      ],
+      "cwd": "/opt/dev/ruach",
+      "started": "2026-10-26T11:40:39.949Z",
+      "ended": "2026-10-26T11:40:40.889Z",
+      "exit": 0,
+      "signal": null,
+      "stdout_sha256": "250a90e29f91fdac755a2a3d85c2090429231325d83093843d9538e198ceebc4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "handoff-final",
+      "argv": [
+        "bun",
+        "/opt/dev/ruach/skills/ruach-handoff/scripts/validate.ts",
+        "docs/reports/releases/0.7.0/delivery-review.md",
+        "--repo",
+        "/opt/dev/ruach-worktrees/c17-release-review"
+      ],
+      "cwd": "/opt/dev/ruach-worktrees/c17-release-review",
+      "started": "2026-10-26T11:51:42.052Z",
+      "ended": "2026-10-26T11:51:42.136Z",
+      "exit": 0,
+      "signal": null,
+      "stdout_sha256": "2050e48e739eb06c7c00eda0576afe0c5989ebb14356be9e5340f284236afebd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "handoff",
+      "argv": [
+        "bun",
+        "/opt/dev/ruach/skills/ruach-handoff/scripts/validate.ts",
+        "docs/reports/releases/0.7.0/delivery-review.md",
+        "--repo",
+        "/opt/dev/ruach-worktrees/c17-release-review"
+      ],
+      "cwd": "/opt/dev/ruach-worktrees/c17-release-review",
+      "started": "2026-10-26T11:50:27.475Z",
+      "ended": "2026-10-26T11:50:27.570Z",
+      "exit": 0,
+      "signal": null,
+      "stdout_sha256": "2050e48e739eb06c7c00eda0576afe0c5989ebb14356be9e5340f284236afebd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "observations-complete",
+      "argv": [
+        "bun",
+        "$REVIEW/audit.ts"
+      ],
+      "cwd": "/opt/dev/ruach-worktrees/c17-release-review",
+      "started": "2026-10-26T11:45:54.620Z",
+      "ended": "2026-10-26T11:45:55.116Z",
+      "exit": 0,
+      "signal": null,
+      "stdout_sha256": "dbe0f85b48b9a19e54c3904f82482923fb015a83c80e5bd47729f75122320bb9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "observations",
+      "argv": [
+        "bun",
+        "$REVIEW/audit.ts"
+      ],
+      "cwd": "/opt/dev/ruach-worktrees/c17-release-review",
+      "started": "2026-10-26T11:45:11.874Z",
+      "ended": "2026-10-26T11:45:12.376Z",
+      "exit": 0,
+      "signal": null,
+      "stdout_sha256": "dbe0f85b48b9a19e54c3904f82482923fb015a83c80e5bd47729f75122320bb9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "plugin-list",
+      "argv": [
+        "claude",
+        "plugin",
+        "list",
+        "--json"
+      ],
+      "cwd": "/opt/dev/ruach",
+      "started": "2026-10-26T11:40:39.955Z",
+      "ended": "2026-10-26T11:40:40.632Z",
+      "exit": 0,
+      "signal": null,
+      "stdout_sha256": "359c5ce84c19277ba9f2e34663c18dcea5bf622eef944c8dcdfc4396de9b48e7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "plugin-version",
+      "argv": [
+        "claude",
+        "--version"
+      ],
+      "cwd": "/opt/dev/ruach",
+      "started": "2026-10-26T11:40:39.680Z",
+      "ended": "2026-10-26T11:40:39.690Z",
+      "exit": 0,
+      "signal": null,
+      "stdout_sha256": "03c71ebd08ddd569558734d42a29ae8c6a2a049e4a7fb78126979867e6f941d2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "remote",
+      "argv": [
+        "git",
+        "ls-remote",
+        "origin",
+        "refs/heads/main",
+        "refs/tags/v0.7.0",
+        "refs/tags/v0.7.0^{}",
+        "refs/tags/ruach--v0.7.0",
+        "refs/tags/ruach--v0.7.0^{}"
+      ],
+      "cwd": "/opt/dev/ruach",
+      "started": "2026-10-26T11:40:40.224Z",
+      "ended": "2026-10-26T11:40:41.509Z",
+      "exit": 0,
+      "signal": null,
+      "stdout_sha256": "ffb636a7da7cfcf16acc9fb3756bde7f087e3c6fd51025adfe7479b5ca93625f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "scope",
+      "argv": [
+        "bun",
+        "$REVIEW/scope.ts"
+      ],
+      "cwd": "/opt/dev/ruach-worktrees/c17-release-review",
+      "started": "2026-10-26T11:50:27.595Z",
+      "ended": "2026-10-26T11:50:27.644Z",
+      "exit": 0,
+      "signal": null,
+      "stdout_sha256": "692de0c83813c2ba7d71164c8e7357f25b42fa992efebd682bec10a1a9614a5e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "staged-diff",
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "cwd": "/opt/dev/ruach-worktrees/c17-release-review",
+      "started": "2026-10-26T11:51:07.352Z",
+      "ended": "2026-10-26T11:51:07.355Z",
+      "exit": 0,
+      "signal": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

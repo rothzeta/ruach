@@ -1,0 +1,459 @@
+{
+  "accepted": "e37645b11ea012f98b213f6eddc38b513cb9248c",
+  "recording": "22b450388c0f12a0a7766a25f4337e4a474a8a4b",
+  "local_main_clean": true,
+  "remote": {
+    "refs/heads/main": "e37645b11ea012f98b213f6eddc38b513cb9248c",
+    "refs/tags/ruach--v0.7.0": "a9c9467162864c390aa4f174f00bde7770101088",
+    "refs/tags/ruach--v0.7.0^{}": "e37645b11ea012f98b213f6eddc38b513cb9248c",
+    "refs/tags/v0.7.0": "7abf5ecd846807214595b155050cb9c49204c370",
+    "refs/tags/v0.7.0^{}": "e37645b11ea012f98b213f6eddc38b513cb9248c"
+  },
+  "tags": [
+    {
+      "name": "v0.7.0",
+      "object": "7abf5ecd846807214595b155050cb9c49204c370",
+      "type": "tag",
+      "target": "e37645b11ea012f98b213f6eddc38b513cb9248c"
+    },
+    {
+      "name": "ruach--v0.7.0",
+      "object": "a9c9467162864c390aa4f174f00bde7770101088",
+      "type": "tag",
+      "target": "e37645b11ea012f98b213f6eddc38b513cb9248c"
+    }
+  ],
+  "recording_only_paths": [
+    "docs/assignments/c1-c5/RELEASE-DELIVER-070-01.md",
+    "docs/reports/releases/0.7.0/delivery-artifacts/evidence.json",
+    "docs/reports/releases/0.7.0/delivery.md"
+  ],
+  "main_routing_intent_preserved": true,
+  "routing_backup_sha256": "9000bb915bb361d4a7e1e6eb66c7f9b896c3420b61f79b52429688df8f2b671b",
+  "routing_patch_sha256": "9fbe68920abcbcb881223ec62f8e92c231459c3efc53c15fb553805aed8a5926",
+  "installed": {
+    "shared_skills": 15,
+    "shared_managed": 114,
+    "plugin_roles": 7,
+    "plugin_skills": 15,
+    "plugin_managed": 127,
+    "plugin_version": "0.7.0",
+    "plugin_source": "e37645b11ea012f98b213f6eddc38b513cb9248c",
+    "plugin_enabled": true,
+    "bytes_and_git_modes_exact": true,
+    "full_source_modes_equal": true,
+    "non_executable_0664_records": 239,
+    "managed_records_sha256": "a32cd1bb1056a8c5e41c0924d4548b52ff273dd976268fd745dc2c9dc8b61c31"
+  },
+  "dependencies": [
+    {
+      "scope": "main",
+      "skill": "ruach-handoff",
+      "owned": true,
+      "direct_pins_match": true,
+      "fast_uri": "3.1.9"
+    },
+    {
+      "scope": "main",
+      "skill": "ruach-herdr",
+      "owned": true,
+      "direct_pins_match": true,
+      "fast_uri": null
+    },
+    {
+      "scope": "main",
+      "skill": "ruach-harness-eval",
+      "owned": true,
+      "direct_pins_match": true,
+      "fast_uri": null
+    },
+    {
+      "scope": "shared",
+      "skill": "ruach-handoff",
+      "owned": true,
+      "direct_pins_match": true,
+      "fast_uri": "3.1.9"
+    },
+    {
+      "scope": "shared",
+      "skill": "ruach-herdr",
+      "owned": true,
+      "direct_pins_match": true,
+      "fast_uri": null
+    },
+    {
+      "scope": "shared",
+      "skill": "ruach-harness-eval",
+      "owned": true,
+      "direct_pins_match": true,
+      "fast_uri": null
+    },
+    {
+      "scope": "plugin",
+      "skill": "ruach-handoff",
+      "owned": true,
+      "direct_pins_match": true,
+      "fast_uri": "3.1.9"
+    },
+    {
+      "scope": "plugin",
+      "skill": "ruach-herdr",
+      "owned": true,
+      "direct_pins_match": true,
+      "fast_uri": null
+    },
+    {
+      "scope": "plugin",
+      "skill": "ruach-harness-eval",
+      "owned": true,
+      "direct_pins_match": true,
+      "fast_uri": null
+    }
+  ],
+  "preservation": {
+    "inventoried_old_discovery_entries": 307,
+    "old_claude_link_identities": 9,
+    "codex_universal_skills": 15,
+    "pi_targets": 15,
+    "goose_targets": 15,
+    "unrelated_skill_records": 2,
+    "known_settings_hashes": 2,
+    "marketplace_unchanged": true,
+    "non_ruach_skill_plugin_entries_unchanged": true,
+    "shared_plugin_duplicate_exposure_preserved": true
+  },
+  "delivery_receipts": [
+    {
+      "name": "preflight",
+      "exit": 0,
+      "stdout_sha256": "04103db57e95110b30c8268ef915da105f91825185a8577e48c5dcb139097922",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "plugin-list-after",
+      "exit": 0,
+      "stdout_sha256": "359c5ce84c19277ba9f2e34663c18dcea5bf622eef944c8dcdfc4396de9b48e7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "main-frozen-handoff",
+      "exit": 0,
+      "stdout_sha256": "d8298ca5e7ed47819af38f4e8b6cb2294f6b134e866c5c052ac8ae40e7ea8fd8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ci-identify-native",
+      "exit": 0,
+      "stdout_sha256": "7c61fec63693b4081deae6f407ac71a3a7e1f8c206d7dbf3ca9ad401710a4fe6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "clear-represented-routing",
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "shared-frozen-ruach-harness-eval",
+      "exit": 0,
+      "stdout_sha256": "9c3e0e2891d49793f3ab29494ddc8a655ca0b8413c84351aea9cb05f0d2290a6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "guarded-merge",
+      "exit": 0,
+      "stdout_sha256": "8b16061566c715c767fd81b8daa11f6ac1bf933a77ac2f82feccc40acb9921cc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "publication",
+      "exit": 0,
+      "stdout_sha256": "fa46c7b0e807dddd0d2aed34ebd2e063c157f6ca7373d168a2fd5bc5c670e4c7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "remote-push-guard",
+      "exit": 0,
+      "stdout_sha256": "0de5ed274148601af6de3b4399fc18f9e6fb5ea04e81c544cc7676c73a21be9a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "shared-frozen-ruach-handoff",
+      "exit": 0,
+      "stdout_sha256": "e7258a23d7400777449b2cfe77de12adea6f495503c0af933bbe50e076ee13ac",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ci-failed-log",
+      "exit": 0,
+      "stdout_sha256": "250a90e29f91fdac755a2a3d85c2090429231325d83093843d9538e198ceebc4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "installed-inspection",
+      "exit": 0,
+      "stdout_sha256": "4c3b992b8d49712af6f36316237c7a23fc139af86eeb82db4137186908e53a60",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "handoff",
+      "exit": 0,
+      "stdout_sha256": "bac4da61b9259c602fc4da77ffab9f86547eca52b52b8b5a28d99c0c430d7bad",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "plugin-frozen-ruach-handoff",
+      "exit": 0,
+      "stdout_sha256": "cc16a15b6d1e2e8893e40efbf25941990ea1652d81cba0f5da502bfefdbfeac6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "plugin-help-default",
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "final-install-audit",
+      "exit": 0,
+      "stdout_sha256": "d0092a2369cc4927ec5ea1673de93fb5df45e3266374969dcc1ea2d56a250713",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "remote-tag-guard",
+      "exit": 0,
+      "stdout_sha256": "0de5ed274148601af6de3b4399fc18f9e6fb5ea04e81c544cc7676c73a21be9a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "plugin-update-help",
+      "exit": 0,
+      "stdout_sha256": "b5b32d1fabce040b27d227f5278743a66408aacc527e13c63e031e4443ef5807",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "plugin-frozen-ruach-harness-eval",
+      "exit": 0,
+      "stdout_sha256": "8722237d6ffa7ea102182db20cebd470b638665903821c7e7351b574fd0d3c2c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "skills-update",
+      "exit": 0,
+      "stdout_sha256": "430fdbadf445968b18fcd0cafc2029fbad4d94a44654aee5518a611f83c73c77",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "tag-version",
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "plugin-tag-help-native",
+      "exit": 0,
+      "stdout_sha256": "43c977d68785c2a9bb190792aac90215fa7c04f3e7f2730eb41f242ab4b383da",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "plugin-version-native",
+      "exit": 0,
+      "stdout_sha256": "03c71ebd08ddd569558734d42a29ae8c6a2a049e4a7fb78126979867e6f941d2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "main-frozen-harness-eval",
+      "exit": 0,
+      "stdout_sha256": "9c3e0e2891d49793f3ab29494ddc8a655ca0b8413c84351aea9cb05f0d2290a6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "installation-lifecycle",
+      "exit": 0,
+      "stdout_sha256": "a3cb427f1efd84387dfc8ea4c5d70f8b39d354f789076fd67449bb49334341e0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "plugin-update",
+      "exit": 0,
+      "stdout_sha256": "edaf5ce7e92ed7e8c487d6e7998fa7820fa99b12a0f500c676609d25c2903d25",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "plugin-version-default",
+      "exit": 0,
+      "stdout_sha256": "03c71ebd08ddd569558734d42a29ae8c6a2a049e4a7fb78126979867e6f941d2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "remote-before",
+      "exit": 0,
+      "stdout_sha256": "0de5ed274148601af6de3b4399fc18f9e6fb5ea04e81c544cc7676c73a21be9a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "main-frozen-herdr",
+      "exit": 0,
+      "stdout_sha256": "e596e1da52e2a7a1433f7c6358ab7c327a9c9e13b425b3805d2809d042605a9e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "remote-merge-guard",
+      "exit": 0,
+      "stdout_sha256": "0de5ed274148601af6de3b4399fc18f9e6fb5ea04e81c544cc7676c73a21be9a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ci-detail",
+      "exit": 0,
+      "stdout_sha256": "15ad38e786804217925b9efeae35a2451c156cbc827c70ad9aebf1abe7bacb46",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "receipt-links",
+      "exit": 0,
+      "stdout_sha256": "1c89d2caac0c6f4b73d33c952fb5f99b2b9701841bc10383ecbbbb6afba288b5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "merge-main",
+      "exit": 0,
+      "stdout_sha256": "0d67406088bdecb3aa1dc93dde0bea059ec242d382c0a75cdee4fedffe643d1f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "main-release",
+      "exit": 0,
+      "stdout_sha256": "9f242bc3b30b3488cba542e9d53b58724f570b13a53586ef251d1e4ce9930c00",
+      "stderr_sha256": "3b58f2e74a7474a1f4d798216f71d12bb0d8a48a543941efa0fd6f6087746cb2"
+    },
+    {
+      "name": "main-check",
+      "exit": 0,
+      "stdout_sha256": "1c89d2caac0c6f4b73d33c952fb5f99b2b9701841bc10383ecbbbb6afba288b5",
+      "stderr_sha256": "9296ffc1b66f3a7175b15d5f9901ca79e02bf8118f7939fef138055c03ac7125"
+    },
+    {
+      "name": "remote-final",
+      "exit": 0,
+      "stdout_sha256": "ffb636a7da7cfcf16acc9fb3756bde7f087e3c6fd51025adfe7479b5ca93625f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ready-after",
+      "exit": 0,
+      "stdout_sha256": "625108f17b7f97d7667e7baff092ae25a3ed2843c97c38a20b14e9e9c97c9eab",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "installed-verification",
+      "exit": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "a2c7ed4181d066a5942c900a96eb4303059f70090a2a88aa591fcfcc67c688f0"
+    },
+    {
+      "name": "plugin-help-native",
+      "exit": 0,
+      "stdout_sha256": "afc319633b0e4fbbafbb4160e4b120bd459e2073bd30f4f6182d4a1faaf7172a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "push-atomic",
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "23e3597c54c42874c594169b41a93b2c153d5971a0d629a4fc0a098941dfd47f"
+    },
+    {
+      "name": "remote-after-push",
+      "exit": 0,
+      "stdout_sha256": "ffb636a7da7cfcf16acc9fb3756bde7f087e3c6fd51025adfe7479b5ca93625f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "plugin-frozen-ruach-herdr",
+      "exit": 0,
+      "stdout_sha256": "50e7f5322303dc183bc14b3966e4fbccc0e46e143f63a9ea9994d06433039057",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "skills-list-after",
+      "exit": 0,
+      "stdout_sha256": "634af77101afd2aa1754818efd567b388829ae741f66d015f26462b7ee819b9d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "main-setup",
+      "exit": 0,
+      "stdout_sha256": "4a5c2d641d786f372985ebc58689e00a556d123e1e0232f2303bd5bb6ca6dd74",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "shared-frozen-ruach-herdr",
+      "exit": 0,
+      "stdout_sha256": "e596e1da52e2a7a1433f7c6358ab7c327a9c9e13b425b3805d2809d042605a9e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "main-frozen-root",
+      "exit": 0,
+      "stdout_sha256": "ede3e3fe5bac3ed31dc2af37339cdf10eafd41761d0416612d332d57eb985324",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ci-identify",
+      "exit": 127,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "84c1c3cad3690f4397c8e3f7090da82850f7915f40e48eed65d754954badd815"
+    },
+    {
+      "name": "tag-plugin",
+      "exit": 0,
+      "stdout_sha256": "2988542e12563209d912fc1798175f92f74224f1573d4a1ee1e8f1e935f69ada",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "plugin-tag-help-default",
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "frozen_receipts": [
+    "main-frozen-root",
+    "main-frozen-handoff",
+    "main-frozen-herdr",
+    "main-frozen-harness-eval",
+    "shared-frozen-ruach-handoff",
+    "shared-frozen-ruach-herdr",
+    "shared-frozen-ruach-harness-eval",
+    "plugin-frozen-ruach-handoff",
+    "plugin-frozen-ruach-herdr",
+    "plugin-frozen-ruach-harness-eval"
+  ],
+  "ci": {
+    "url": "https://github.com/rothzeta/ruach/actions/runs/40314249964",
+    "run": 40314249964,
+    "sha": "e37645b11ea012f98b213f6eddc38b513cb9248c",
+    "branch": "main",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "failed_step": "Resource, link and type checks",
+    "broken_targets": 82,
+    "reports": {
+      "docs/reports/c1-c5/c2-capability.md": 3,
+      "docs/reports/c1-c5/c2-native-interface.md": 7,
+      "docs/reports/c1-c5/council-isolation.md": 6,
+      "docs/reports/c1-c5/council-member-prep.md": 10,
+      "docs/reports/c1-c5/council-native-controls.md": 23,
+      "docs/reports/c1-c5/council-native-preflight.md": 10,
+      "docs/reports/c1-c5/demo-readiness.md": 23
+    },
+    "target_kinds": {
+      "temporary_evidence": 74,
+      "local_consumer_reference": 8
+    },
+    "later_hosted_audit_tests_skipped": true
+  },
+  "assignment_sha256": "446f5e14b1701ad5e63a3430cc632e940ae97c1032590ab6053c230e172690f4"
+}
