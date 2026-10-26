@@ -1,0 +1,311 @@
+{
+  "original": "0d686a454eb5b21001e65eac2b7eeed614290d3f",
+  "product": "1050c6f3cfccd424306997b81714f5b13c2c3463",
+  "delivery": "e37645b11ea012f98b213f6eddc38b513cb9248c",
+  "rejection": "cede9c95ddd9240e17395e043f17b9b889e0804d",
+  "correction_paths": 16,
+  "recording_only_paths": [
+    "docs/assignments/c1-c5/RR070-01-FIX-01.md",
+    "docs/reports/c1-c5/audit-fix-070.md",
+    "docs/reports/releases/0.7.0/audit-fix-artifacts/verification.json"
+  ],
+  "one_lock_entry_changed": true,
+  "old_entry": [
+    "fast-uri@3.1.8",
+    "",
+    {},
+    "sha512-GZMtZUTNRpOVIECoXwLNZS5xUGE+mVNbTB8h/7Rwh2TFWcBQiPzTgyZi05BF9UMZKkLJv8XBRJTlU7zg8+ZfMg=="
+  ],
+  "new_entry": [
+    "fast-uri@3.1.9",
+    "",
+    {},
+    "sha512-hS/0Wt3Ya043oKXs0sIxrMpKQITXhMLIrVAKKXi4gozGC9v7YRWVnXIZzjNPTO02M9BdxLCWqK1yRXgNziVyJQ=="
+  ],
+  "corrected_lock_sha256": "d564407f51a908c9be1e45c67a5e20c17af80f7a0874a0d0f8495d028451c800",
+  "registry": {
+    "source": "https://registry.npmjs.org/fast-uri/3.1.9",
+    "name": "fast-uri",
+    "version": "3.1.9",
+    "integrity": "sha512-hS/0Wt3Ya043oKXs0sIxrMpKQITXhMLIrVAKKXi4gozGC9v7YRWVnXIZzjNPTO02M9BdxLCWqK1yRXgNziVyJQ==",
+    "shasum": "f1deba822b1d6ac79da2f860e872a63470cff203",
+    "tarball": "https://registry.npmjs.org/fast-uri/-/fast-uri-3.1.9.tgz"
+  },
+  "actual_isolated_runtime": {
+    "ajv": "8.20.0",
+    "fast_uri": "3.1.9",
+    "owned_directory": true,
+    "frozen_lock_unchanged": true
+  },
+  "imports": 12,
+  "original_rejection_unchanged": true,
+  "prior_source_and_plan_equal": true,
+  "unsafe_graph_excluded": true,
+  "privacy_patterns_clear": true,
+  "correction_command_receipts": [
+    {
+      "name": "snapshot-check",
+      "exit": 0,
+      "stdout_sha256": "ea7adebe6c36056d6ae3943de30ad707240acc8f4d867dae9afad897622b70f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "snapshot-relocated-local",
+      "exit": 0,
+      "stdout_sha256": "ea7adebe6c36056d6ae3943de30ad707240acc8f4d867dae9afad897622b70f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "resolve-default",
+      "exit": 1,
+      "stdout_sha256": "76b88bbc96b94dac222a7ce5af39e36d89f03e2a92a01884e4c43a24b07ef816",
+      "stderr_sha256": "6cc4852c07745e73a6bedfe9c20f5d8ad48d996124beb52aa7bc9d8dfea51fa7"
+    },
+    {
+      "name": "baseline-audit-network",
+      "exit": 1,
+      "stdout_sha256": "98c787c9bf6052dcac86cda3a22053f42bf7e3706864e4c9730c377078e06a58",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "handoff-isolated",
+      "exit": 0,
+      "stdout_sha256": "2f7cf31cd2cc42034a35797c4c54f13c154c4c17da398e98c9e1e174c1532349",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "audit-root-default",
+      "exit": 1,
+      "stdout_sha256": "2e97577636a785fcb3eda78372d46c91647eae25bc94d049cf13fdb920e08c43",
+      "stderr_sha256": "d838c48c43b1a57f9805f7340d9348c813cfc6684c6bf49bdc35d1367c3e5243"
+    },
+    {
+      "name": "baseline-audit",
+      "exit": 1,
+      "stdout_sha256": "2e97577636a785fcb3eda78372d46c91647eae25bc94d049cf13fdb920e08c43",
+      "stderr_sha256": "d838c48c43b1a57f9805f7340d9348c813cfc6684c6bf49bdc35d1367c3e5243"
+    },
+    {
+      "name": "handoff",
+      "exit": 2,
+      "stdout_sha256": "81019d4d9d281da9fffef44cf32a390dd9a4bfb4853384731f54de551a6ca60d",
+      "stderr_sha256": "f313ef95893016f0c1e54afab597c513ed5cefa31dc0b138fc9bcad7eb561b82"
+    },
+    {
+      "name": "snapshot-relocated-source",
+      "exit": 0,
+      "stdout_sha256": "ea7adebe6c36056d6ae3943de30ad707240acc8f4d867dae9afad897622b70f5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "audit-root-network",
+      "exit": 0,
+      "stdout_sha256": "f2e94288ab831c39780e33b5094be07de735e450aee97e8c9977f2ca3d542a32",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "install-help",
+      "exit": 0,
+      "stdout_sha256": "21ff2bc783edc0f44703461b14949a701608398b68ea252ab3fe5613e34aedc0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "audit-herdr-default",
+      "exit": 1,
+      "stdout_sha256": "2e97577636a785fcb3eda78372d46c91647eae25bc94d049cf13fdb920e08c43",
+      "stderr_sha256": "d838c48c43b1a57f9805f7340d9348c813cfc6684c6bf49bdc35d1367c3e5243"
+    },
+    {
+      "name": "full-socket",
+      "exit": 0,
+      "stdout_sha256": "5fde3a04f0270902a93b4df7e504a14e3ed4307f1f8a701456f7167610535a28",
+      "stderr_sha256": "c1ee071ff071a43f202518ebe6f6027de47fbb9f4b8dc897fc02f715504128dd"
+    },
+    {
+      "name": "audit-handoff-network",
+      "exit": 0,
+      "stdout_sha256": "fa70a815af16d79f2dce42d4280d15240551fd70f1608fe5c7e9ea604cdd40a2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "handoff-final",
+      "exit": 0,
+      "stdout_sha256": "2f7cf31cd2cc42034a35797c4c54f13c154c4c17da398e98c9e1e174c1532349",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "report-check",
+      "exit": 0,
+      "stdout_sha256": "1c89d2caac0c6f4b73d33c952fb5f99b2b9701841bc10383ecbbbb6afba288b5",
+      "stderr_sha256": "9296ffc1b66f3a7175b15d5f9901ca79e02bf8118f7939fef138055c03ac7125"
+    },
+    {
+      "name": "resolution-evidence",
+      "exit": 0,
+      "stdout_sha256": "c05a27588eb02c68c17321353f540ac82776bbe43a594930ddb43e37648c505b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "source-audit-final",
+      "exit": 0,
+      "stdout_sha256": "07456760f27a965233a81c2446aefa1e272964c4c86d0d50024f7afde4e2527c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "final-check",
+      "exit": 0,
+      "stdout_sha256": "1c89d2caac0c6f4b73d33c952fb5f99b2b9701841bc10383ecbbbb6afba288b5",
+      "stderr_sha256": "9296ffc1b66f3a7175b15d5f9901ca79e02bf8118f7939fef138055c03ac7125"
+    },
+    {
+      "name": "snapshot",
+      "exit": 0,
+      "stdout_sha256": "1be1a757d86fc836bd30d3c02e2aef145340cf5ca2a4e9cdee8ebd8a0cb06014",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "resolve-network",
+      "exit": 0,
+      "stdout_sha256": "06dc4ce7f9b793b36190b23cb09f35d01b3d6a1dbc4d0b7cea6988c1a1e3b8bf",
+      "stderr_sha256": "9d28594ca8082656d4d4ba05f5c4cf0738e8146fdb9d342cafb03b07f8d733c4"
+    },
+    {
+      "name": "source-audit",
+      "exit": 0,
+      "stdout_sha256": "07456760f27a965233a81c2446aefa1e272964c4c86d0d50024f7afde4e2527c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "registry",
+      "exit": 0,
+      "stdout_sha256": "49409d7b68876f65132bc24f95738490e2820da9872430438d23a5f10c8f7f3d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "frozen-default",
+      "exit": 1,
+      "stdout_sha256": "12c364a795837cc390db208e774e3f64badb2fa42e4823c29662df46aa18e03a",
+      "stderr_sha256": "4050177fcc79777ec770f9b55fcd4eb343738f7d7c8d80d0dc224524a12764c5"
+    },
+    {
+      "name": "render-handoff",
+      "exit": 0,
+      "stdout_sha256": "fa7766f6c3e49232ed531787a8e4ee85287cae7643bea19d12abb695aed7e419",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "release",
+      "exit": 0,
+      "stdout_sha256": "9f242bc3b30b3488cba542e9d53b58724f570b13a53586ef251d1e4ce9930c00",
+      "stderr_sha256": "3b58f2e74a7474a1f4d798216f71d12bb0d8a48a543941efa0fd6f6087746cb2"
+    },
+    {
+      "name": "audit-handoff-default",
+      "exit": 1,
+      "stdout_sha256": "2e97577636a785fcb3eda78372d46c91647eae25bc94d049cf13fdb920e08c43",
+      "stderr_sha256": "d838c48c43b1a57f9805f7340d9348c813cfc6684c6bf49bdc35d1367c3e5243"
+    },
+    {
+      "name": "prepare",
+      "exit": 0,
+      "stdout_sha256": "4a41d9b7d377879b38d08a643fb799944dc7ef2e96a582312d83e6b2b9cc8013",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "check",
+      "exit": 0,
+      "stdout_sha256": "1c89d2caac0c6f4b73d33c952fb5f99b2b9701841bc10383ecbbbb6afba288b5",
+      "stderr_sha256": "9296ffc1b66f3a7175b15d5f9901ca79e02bf8118f7939fef138055c03ac7125"
+    },
+    {
+      "name": "frozen-network",
+      "exit": 0,
+      "stdout_sha256": "e5e947d62b275a6992ec74265f6782f8f909f81ea489df5ab83fff596b8bdf3a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "snapshot-install",
+      "exit": 0,
+      "stdout_sha256": "389158bef0f1693dccc0bd92b454cabb81c2f9286e32cefc255f31314a985405",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "audit-herdr-network",
+      "exit": 0,
+      "stdout_sha256": "329eb6745413ba2e14322392a6f902b76b55358353b9cde75b3107ccab1e5d72",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "full-default",
+      "exit": 1,
+      "stdout_sha256": "6043908c8d26d62698476b88f737f39d5d3e91008d4155a81730902f5a37479c",
+      "stderr_sha256": "2cf1e1b647474717860269820627810c465f1843b0ea24d6d08555e895a855d9"
+    },
+    {
+      "name": "update-help",
+      "exit": 0,
+      "stdout_sha256": "8a76a88783504553ccd8e9eb3064bcf1d9d98f8b8798cf8ae3dfa5cc23a707d8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "extra_raw_receipts": [
+    {
+      "name": "registry",
+      "exit": 0,
+      "stdout_sha256": "49409d7b68876f65132bc24f95738490e2820da9872430438d23a5f10c8f7f3d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "prepare",
+      "exit": 0,
+      "stdout_sha256": "4a41d9b7d377879b38d08a643fb799944dc7ef2e96a582312d83e6b2b9cc8013",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "render-handoff",
+      "exit": 0,
+      "stdout_sha256": "fa7766f6c3e49232ed531787a8e4ee85287cae7643bea19d12abb695aed7e419",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "handoff",
+      "exit": 2,
+      "stdout_sha256": "81019d4d9d281da9fffef44cf32a390dd9a4bfb4853384731f54de551a6ca60d",
+      "stderr_sha256": "f313ef95893016f0c1e54afab597c513ed5cefa31dc0b138fc9bcad7eb561b82"
+    },
+    {
+      "name": "handoff-final",
+      "exit": 0,
+      "stdout_sha256": "2f7cf31cd2cc42034a35797c4c54f13c154c4c17da398e98c9e1e174c1532349",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "full_suite_pass_counts": [
+    110,
+    28,
+    285,
+    71,
+    35
+  ],
+  "snapshot": {
+    "revision": "1050c6f3cfccd424306997b81714f5b13c2c3463",
+    "delivery_managed_equal": true,
+    "files": 124,
+    "roles": 7,
+    "skills": 15,
+    "sentinels": 5,
+    "bytes_modes_match": true,
+    "manifest_sha256": "2958bdc4f04d891c196f4e168acf2b0bb323cb51c5420ea48fcd7de1335d3dc5"
+  },
+  "main_before": "2b693cd72bf39c29575841a88d9c7ae719a29715",
+  "main_global_hashes_preserved": {
+    "main_dirty_policy": "9000bb915bb361d4a7e1e6eb66c7f9b896c3420b61f79b52429688df8f2b671b",
+    "main_handoff_lock": "d078e8adc0c94c4c9dd457aa6c227fde092d4f587802885a19fdb55ac5d987d0",
+    "main_handoff_fast_uri": "30cad05aad3d3596513706451dbfc7e0422f9c1d00f2903ecc34580327d54bc7",
+    "global_skill_lock": "1908a52a10759a6b7021316839a719ff9937dc8aacb3651179ac7f3b3daf4def",
+    "plugin_registry": "8402930b81a4e7cff4dfa45f1313642d7d432e8a0a9c6d345459379ba94ef843",
+    "marketplace_registry": "cf66fe3a19de1107c26ff0518ef146f4ababbf277b1b37fb093c76f913d41053"
+  },
+  "discovery_links_preserved": 9,
+  "assignment_sha256": "e4197c3dbcaf3c9091e909bab455005e8cbc1303c31f301e76464ecf94d6d9ad"
+}
