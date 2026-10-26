@@ -1,0 +1,572 @@
+{
+  "reviewed_revision": "9ab0f940ea51c56c60d26a0a1ac7e6da37d500d6",
+  "delivered_revision": "9ab0f940ea51c56c60d26a0a1ac7e6da37d500d6",
+  "destination_before": "e37645b11ea012f98b213f6eddc38b513cb9248c",
+  "published_revision": "e37645b11ea012f98b213f6eddc38b513cb9248c",
+  "delivery": {
+    "destination_before": "e37645b11ea012f98b213f6eddc38b513cb9248c",
+    "delivered_revision": "9ab0f940ea51c56c60d26a0a1ac7e6da37d500d6",
+    "main_only_fast_forward": true,
+    "push_exit": 0,
+    "remote_before": {
+      "refs/heads/main": "e37645b11ea012f98b213f6eddc38b513cb9248c",
+      "refs/tags/ruach--v0.7.0": "a9c9467162864c390aa4f174f00bde7770101088",
+      "refs/tags/ruach--v0.7.0^{}": "e37645b11ea012f98b213f6eddc38b513cb9248c",
+      "refs/tags/v0.7.0": "7abf5ecd846807214595b155050cb9c49204c370",
+      "refs/tags/v0.7.0^{}": "e37645b11ea012f98b213f6eddc38b513cb9248c"
+    },
+    "remote_after": {
+      "refs/heads/main": "9ab0f940ea51c56c60d26a0a1ac7e6da37d500d6",
+      "refs/tags/ruach--v0.7.0": "a9c9467162864c390aa4f174f00bde7770101088",
+      "refs/tags/ruach--v0.7.0^{}": "e37645b11ea012f98b213f6eddc38b513cb9248c",
+      "refs/tags/v0.7.0": "7abf5ecd846807214595b155050cb9c49204c370",
+      "refs/tags/v0.7.0^{}": "e37645b11ea012f98b213f6eddc38b513cb9248c"
+    },
+    "tags_unchanged": {
+      "v0.7.0": "7abf5ecd846807214595b155050cb9c49204c370",
+      "ruach--v0.7.0": "a9c9467162864c390aa4f174f00bde7770101088"
+    },
+    "published_revision": "e37645b11ea012f98b213f6eddc38b513cb9248c",
+    "managed_checker_guide_version_equal": true,
+    "no_dirty_file_cleared": true,
+    "main_clean": true
+  },
+  "ci": {
+    "observed": true,
+    "run_id": 40321383891,
+    "url": "https://github.com/rothzeta/ruach/actions/runs/40321383891",
+    "sha": "9ab0f940ea51c56c60d26a0a1ac7e6da37d500d6",
+    "event": "push",
+    "branch": "main",
+    "status": "completed",
+    "conclusion": "success",
+    "watch": {
+      "used": true,
+      "command_exit": 0,
+      "bound_seconds": 600,
+      "interval_seconds": 15
+    },
+    "jobs": [
+      {
+        "name": "verify",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/rothzeta/ruach/actions/runs/40321383891/job/121566892141",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run oven-sh/setup-bun@v2",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run extractions/setup-just@v2",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Record toolchain",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Install (frozen lockfiles)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Resource, link and type checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Release metadata",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Dependency audit",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Test root tools and all executable skills",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Fetch history and tags for packet tests",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Native smoke packet typecheck and tests",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Coordination packet typecheck and tests",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run oven-sh/setup-bun@v2",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "required_stages": [
+      {
+        "name": "Record toolchain",
+        "status": "completed",
+        "conclusion": "success",
+        "passed": true
+      },
+      {
+        "name": "Install (frozen lockfiles)",
+        "status": "completed",
+        "conclusion": "success",
+        "passed": true
+      },
+      {
+        "name": "Resource, link and type checks",
+        "status": "completed",
+        "conclusion": "success",
+        "passed": true
+      },
+      {
+        "name": "Release metadata",
+        "status": "completed",
+        "conclusion": "success",
+        "passed": true
+      },
+      {
+        "name": "Dependency audit",
+        "status": "completed",
+        "conclusion": "success",
+        "passed": true
+      },
+      {
+        "name": "Test root tools and all executable skills",
+        "status": "completed",
+        "conclusion": "success",
+        "passed": true
+      },
+      {
+        "name": "Fetch history and tags for packet tests",
+        "status": "completed",
+        "conclusion": "success",
+        "passed": true
+      },
+      {
+        "name": "Native smoke packet typecheck and tests",
+        "status": "completed",
+        "conclusion": "success",
+        "passed": true
+      },
+      {
+        "name": "Coordination packet typecheck and tests",
+        "status": "completed",
+        "conclusion": "success",
+        "passed": true
+      }
+    ],
+    "all_required_stages_passed": true,
+    "complete_or_failed_log_exit": 0
+  },
+  "preservation_before": {
+    "phase": "before",
+    "main": "e37645b11ea012f98b213f6eddc38b513cb9248c",
+    "main_clean": true,
+    "published_revision": "e37645b11ea012f98b213f6eddc38b513cb9248c",
+    "tags": {
+      "v0.7.0": {
+        "object": "7abf5ecd846807214595b155050cb9c49204c370",
+        "target": "e37645b11ea012f98b213f6eddc38b513cb9248c"
+      },
+      "ruach--v0.7.0": {
+        "object": "a9c9467162864c390aa4f174f00bde7770101088",
+        "target": "e37645b11ea012f98b213f6eddc38b513cb9248c"
+      }
+    },
+    "allocated_hashes_preserved": 242,
+    "discovery_identities_preserved": 39,
+    "installed_version": "0.7.0",
+    "installed_source": "e37645b11ea012f98b213f6eddc38b513cb9248c",
+    "shared_skills": 15,
+    "plugin_skills": 15,
+    "plugin_roles": 7,
+    "global_writes_performed": false,
+    "tag_changes_performed": false
+  },
+  "preservation_after": {
+    "phase": "after",
+    "main": "9ab0f940ea51c56c60d26a0a1ac7e6da37d500d6",
+    "main_clean": true,
+    "published_revision": "e37645b11ea012f98b213f6eddc38b513cb9248c",
+    "tags": {
+      "v0.7.0": {
+        "object": "7abf5ecd846807214595b155050cb9c49204c370",
+        "target": "e37645b11ea012f98b213f6eddc38b513cb9248c"
+      },
+      "ruach--v0.7.0": {
+        "object": "a9c9467162864c390aa4f174f00bde7770101088",
+        "target": "e37645b11ea012f98b213f6eddc38b513cb9248c"
+      }
+    },
+    "allocated_hashes_preserved": 242,
+    "discovery_identities_preserved": 39,
+    "installed_version": "0.7.0",
+    "installed_source": "e37645b11ea012f98b213f6eddc38b513cb9248c",
+    "shared_skills": 15,
+    "plugin_skills": 15,
+    "plugin_roles": 7,
+    "global_writes_performed": false,
+    "tag_changes_performed": false
+  },
+  "remote_final": {
+    "refs/heads/main": "9ab0f940ea51c56c60d26a0a1ac7e6da37d500d6",
+    "refs/tags/ruach--v0.7.0": "a9c9467162864c390aa4f174f00bde7770101088",
+    "refs/tags/ruach--v0.7.0^{}": "e37645b11ea012f98b213f6eddc38b513cb9248c",
+    "refs/tags/v0.7.0": "7abf5ecd846807214595b155050cb9c49204c370",
+    "refs/tags/v0.7.0^{}": "e37645b11ea012f98b213f6eddc38b513cb9248c"
+  },
+  "unchanged_assignment_sha256": "6755d94354b0143295ffe73c8ffb0de74c6d8da5929774d1cc1c31664a45b867",
+  "command_receipts": [
+    {
+      "name": "ci-observation",
+      "argv": [
+        "bun",
+        "$R/observe-ci.ts"
+      ],
+      "cwd": "/opt/dev/ruach-worktrees/c17-release-prep",
+      "started": "2026-10-26T12:18:48.447Z",
+      "ended": "2026-10-26T12:21:03.769Z",
+      "exit": 0,
+      "stdout_sha256": "3413e9f4f1a878e16da723631bae5ca3184261b91632d96e9cdf65952c203db1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "main-release-check",
+      "argv": [
+        "bun",
+        "run",
+        "release-check"
+      ],
+      "cwd": "/opt/dev/ruach",
+      "started": "2026-10-26T12:17:16.665Z",
+      "ended": "2026-10-26T12:17:16.680Z",
+      "exit": 0,
+      "stdout_sha256": "9f242bc3b30b3488cba542e9d53b58724f570b13a53586ef251d1e4ce9930c00",
+      "stderr_sha256": "3b58f2e74a7474a1f4d798216f71d12bb0d8a48a543941efa0fd6f6087746cb2"
+    },
+    {
+      "name": "guarded-delivery",
+      "argv": [
+        "flock",
+        "-n",
+        "/opt/dev/ruach/.git/ruach-release-070.lock",
+        "bun",
+        "$R/deliver.ts"
+      ],
+      "cwd": "/opt/dev/ruach-worktrees/c17-release-prep",
+      "started": "2026-10-26T12:17:14.892Z",
+      "ended": "2026-10-26T12:17:21.261Z",
+      "exit": 0,
+      "stdout_sha256": "8123d58a9e3679232d40e138bf7c47152bd7da7284b44ddfdb2b7443bbe3b700",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "handoff",
+      "argv": [
+        "bun",
+        "/opt/dev/ruach/skills/ruach-handoff/scripts/validate.ts",
+        "docs/reports/releases/0.7.0/ci-portability-delivery.md",
+        "--repo",
+        "/opt/dev/ruach-worktrees/c17-release-prep"
+      ],
+      "cwd": "/opt/dev/ruach-worktrees/c17-release-prep",
+      "started": "2026-10-26T12:23:55.987Z",
+      "ended": "2026-10-26T12:23:56.078Z",
+      "exit": 0,
+      "stdout_sha256": "d85aa49b8ebb3471ae70138b8f4acdc407de05e4c2c1456af63f1a349471ec2e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preservation-before",
+      "argv": [
+        "bun",
+        "$R/preserve.ts",
+        "before"
+      ],
+      "cwd": "/opt/dev/ruach-worktrees/c17-release-prep",
+      "started": "2026-10-26T12:16:23.490Z",
+      "ended": "2026-10-26T12:16:23.555Z",
+      "exit": 0,
+      "stdout_sha256": "95661414e4cefd079fccc6eaeac1df704a3f92a3694e5d1f1fb94aa7292d3c45",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ci-watch",
+      "argv": [
+        "gh",
+        "run",
+        "watch",
+        "40321383891",
+        "--repo",
+        "rothzeta/ruach",
+        "--exit-status",
+        "--interval",
+        "15"
+      ],
+      "cwd": "/opt/dev/ruach",
+      "started": "2026-10-26T12:18:49.270Z",
+      "ended": "2026-10-26T12:21:00.574Z",
+      "exit": 0,
+      "stdout_sha256": "39b826a1ee3920c7cfa6550632ac49386a7180b530d80c8bcc58305e25927707",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ci-detail",
+      "argv": [
+        "gh",
+        "run",
+        "view",
+        "40321383891",
+        "--repo",
+        "rothzeta/ruach",
+        "--json",
+        "databaseId,headSha,status,conclusion,event,headBranch,jobs,url"
+      ],
+      "cwd": "/opt/dev/ruach",
+      "started": "2026-10-26T12:21:00.597Z",
+      "ended": "2026-10-26T12:21:01.569Z",
+      "exit": 0,
+      "stdout_sha256": "d11f1e432a67ae566819521353fabe59160b77b13bd5053af64ce2b518037abb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "receipt-links",
+      "argv": [
+        "bun",
+        "scripts/check.ts"
+      ],
+      "cwd": "/opt/dev/ruach-worktrees/c17-release-prep",
+      "started": "2026-10-26T12:23:56.100Z",
+      "ended": "2026-10-26T12:23:56.145Z",
+      "exit": 0,
+      "stdout_sha256": "1c89d2caac0c6f4b73d33c952fb5f99b2b9701841bc10383ecbbbb6afba288b5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "push-main",
+      "argv": [
+        "git",
+        "push",
+        "origin",
+        "main"
+      ],
+      "cwd": "/opt/dev/ruach",
+      "started": "2026-10-26T12:17:17.982Z",
+      "ended": "2026-10-26T12:17:19.987Z",
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "9968caf7cb1c77d9838daacbb1e69314c8b0d02d5556c4a8717fd753482cad65"
+    },
+    {
+      "name": "merge-main",
+      "argv": [
+        "git",
+        "merge",
+        "--ff-only",
+        "9ab0f940ea51c56c60d26a0a1ac7e6da37d500d6"
+      ],
+      "cwd": "/opt/dev/ruach",
+      "started": "2026-10-26T12:17:16.270Z",
+      "ended": "2026-10-26T12:17:16.286Z",
+      "exit": 0,
+      "stdout_sha256": "f207443ceeb9ce47d6579e3e5e41cb9a3905db94e888e23df069807a490e73bc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ci-complete-log",
+      "argv": [
+        "gh",
+        "run",
+        "view",
+        "40321383891",
+        "--repo",
+        "rothzeta/ruach",
+        "--log"
+      ],
+      "cwd": "/opt/dev/ruach",
+      "started": "2026-10-26T12:21:01.592Z",
+      "ended": "2026-10-26T12:21:03.764Z",
+      "exit": 0,
+      "stdout_sha256": "000f335bffe608c1589c454ca385d5559c0ebefebf22614f4425e9bb0d0252f3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preservation-after",
+      "argv": [
+        "bun",
+        "$R/preserve.ts",
+        "after"
+      ],
+      "cwd": "/opt/dev/ruach-worktrees/c17-release-prep",
+      "started": "2026-10-26T12:21:51.930Z",
+      "ended": "2026-10-26T12:21:51.998Z",
+      "exit": 0,
+      "stdout_sha256": "3de9e9077d40fef0ab67c6b57955edce30b7c2e54eda58f214fa575c2a1ea742",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "main-check",
+      "argv": [
+        "just",
+        "check"
+      ],
+      "cwd": "/opt/dev/ruach",
+      "started": "2026-10-26T12:17:16.332Z",
+      "ended": "2026-10-26T12:17:16.641Z",
+      "exit": 0,
+      "stdout_sha256": "1c89d2caac0c6f4b73d33c952fb5f99b2b9701841bc10383ecbbbb6afba288b5",
+      "stderr_sha256": "9296ffc1b66f3a7175b15d5f9901ca79e02bf8118f7939fef138055c03ac7125"
+    },
+    {
+      "name": "remote-final",
+      "argv": [
+        "git",
+        "ls-remote",
+        "origin",
+        "refs/heads/main",
+        "refs/tags/v0.7.0",
+        "refs/tags/v0.7.0^{}",
+        "refs/tags/ruach--v0.7.0",
+        "refs/tags/ruach--v0.7.0^{}"
+      ],
+      "cwd": "/opt/dev/ruach",
+      "started": "2026-10-26T12:21:54.845Z",
+      "ended": "2026-10-26T12:21:56.115Z",
+      "exit": 0,
+      "stdout_sha256": "a8b744072647c4107e931062a78c8c8fbf51d3d7584868c67ce0fb2c7e9e2e97",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "remote-before-merge",
+      "argv": [
+        "git",
+        "ls-remote",
+        "origin",
+        "refs/heads/main",
+        "refs/tags/v0.7.0",
+        "refs/tags/v0.7.0^{}",
+        "refs/tags/ruach--v0.7.0",
+        "refs/tags/ruach--v0.7.0^{}"
+      ],
+      "cwd": "/opt/dev/ruach",
+      "started": "2026-10-26T12:17:14.977Z",
+      "ended": "2026-10-26T12:17:16.224Z",
+      "exit": 0,
+      "stdout_sha256": "ffb636a7da7cfcf16acc9fb3756bde7f087e3c6fd51025adfe7479b5ca93625f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "remote-before-push",
+      "argv": [
+        "git",
+        "ls-remote",
+        "origin",
+        "refs/heads/main",
+        "refs/tags/v0.7.0",
+        "refs/tags/v0.7.0^{}",
+        "refs/tags/ruach--v0.7.0",
+        "refs/tags/ruach--v0.7.0^{}"
+      ],
+      "cwd": "/opt/dev/ruach",
+      "started": "2026-10-26T12:17:16.730Z",
+      "ended": "2026-10-26T12:17:17.957Z",
+      "exit": 0,
+      "stdout_sha256": "ffb636a7da7cfcf16acc9fb3756bde7f087e3c6fd51025adfe7479b5ca93625f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "remote-after-push",
+      "argv": [
+        "git",
+        "ls-remote",
+        "origin",
+        "refs/heads/main",
+        "refs/tags/v0.7.0",
+        "refs/tags/v0.7.0^{}",
+        "refs/tags/ruach--v0.7.0",
+        "refs/tags/ruach--v0.7.0^{}"
+      ],
+      "cwd": "/opt/dev/ruach",
+      "started": "2026-10-26T12:17:20.010Z",
+      "ended": "2026-10-26T12:17:21.236Z",
+      "exit": 0,
+      "stdout_sha256": "a8b744072647c4107e931062a78c8c8fbf51d3d7584868c67ce0fb2c7e9e2e97",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ci-identify",
+      "argv": [
+        "gh",
+        "run",
+        "list",
+        "--repo",
+        "rothzeta/ruach",
+        "--commit",
+        "9ab0f940ea51c56c60d26a0a1ac7e6da37d500d6",
+        "--branch",
+        "main",
+        "--event",
+        "push",
+        "--workflow",
+        "ci.yml",
+        "--limit",
+        "5",
+        "--json",
+        "databaseId,headSha,status,conclusion,event,headBranch,name,url"
+      ],
+      "cwd": "/opt/dev/ruach",
+      "started": "2026-10-26T12:18:48.492Z",
+      "ended": "2026-10-26T12:18:49.244Z",
+      "exit": 0,
+      "stdout_sha256": "0569746fe9fe235f3cfbf47561c522d862c1fe6a3955c713c9e1e00c16643163",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "ci_portability_outcome_verified": true,
+  "failed_cycles_before_attempt_one": 0,
+  "no_workflow_rerun": true,
+  "no_tag_version_install_or_native_change": true,
+  "temporary_worktrees": [],
+  "limits": [
+    "CI packet/native-recorder gates are not actual model/council/native-isolation/listening/quality evidence.",
+    "Global installed source remains published e376 because every managed byte/version/lock/checker/guide equals delivered 9ab.",
+    "Prior failed run 40314249964 and all original/raw/import evidence remain preserved."
+  ]
+}
