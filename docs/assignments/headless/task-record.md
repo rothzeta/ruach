@@ -34,3 +34,6 @@ State: awaiting-workers
 
 ## Update (review-2 handled)
 - review-2 (7d56746): changes requested on 003d75e. D1/O2/O3/O5 closed; B1 residual (reused pgid whose leader has children; reproduced). Dispositions handled. Correction outcome B1: cycle 2 of 2 -> impl-a-4 sent. If cycle 2 fails review: STOP, escalate (Architect, then declared alternative only with owner authorization, or report to owner).
+
+## Update (correction cycle 2 done)
+- impl-a-4 handled: candidate/tested 3b68a8d (HEAD b2ff0e1 handoff); tests 362/101, just check, release-check pass. review-3 assigned to headless-review. Correction budget for B1: 2 of 2 used; if review-3 still blocks -> stop and escalate.
