@@ -14,3 +14,8 @@ State: awaiting-workers
 - Unit A: headless-impl-a, ws wYY pane wYY:p1, session 48b0850d-47d3-4819-9540-a950d86e9efa, branch ruach/headless-impl-a, base 919a961. Unit B: headless-impl-b, ws wYZ pane wYZ:p1, session 71566845-b567-4271-88aa-dd60d957b0dc, branch ruach/headless-impl-b. Folder-trust dialogs (launcher private temp dir) answered Yes under owner's 'you can trust them'. Assignments docs/assignments/headless/impl-{a,b}.md sent.
 - Released: headless-architect (report committed on ruach/headless-architect) - close session after this commit; worktree retained (branch base for A/B).
 - Next: park awaiting A and B; then integration+verify (Implementer), review, optional Unit C, live smoke (Tester/Implementer), candidate branch report. No merge/push/tag.
+
+## Update (units A/B done)
+- impl-a report: complete, tests 323 pass at 770dd2a. impl-b report: complete, candidate 123adcd (faa4464 handoff), 319/101 pass. Dispositions: handled. Neither reviewed yet (review: not-run).
+- Follow-up impl-a-2 (docs/assignments/headless/impl-a-2.md) sent to headless-impl-a: integrate B, verify combined, conditional Unit C (Agy pin). Session headless-impl-b: handoff committed, no further work -> close; worktree kept until integration merges its branch.
+- Next: on impl-a-2 done, assign independent Reviewer (opus) to the combined revision; then live smoke (OpenCode only unless Agy unblocked) as separate authorized assignment with scratch repo.
