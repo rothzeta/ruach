@@ -14,6 +14,9 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 const scripts = resolve(import.meta.dir, '../scripts');
+// The status tests run the sibling handoff validator, which needs that skill's dependencies.
+if (!existsSync(resolve(import.meta.dir, '../../ruach-handoff/node_modules')))
+  throw new Error('Test prerequisite failed: run `bun install --frozen-lockfile` in skills/ruach-handoff (just install does this) before these tests.');
 const roots: string[] = [];
 const spawned: { pid: number; kill(): void }[] = [];
 

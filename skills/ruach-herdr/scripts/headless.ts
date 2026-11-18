@@ -42,7 +42,10 @@ const defaultGrace = 10000;
 export function duration(value: string, field: string): number {
   const match = /^([1-9]\d*)(ms|s|m|h)$/.exec(value);
   if (!match) fail(2, 'usage', 'Expected a positive integer duration with unit ms, s, m or h', field);
-  return Number(match[1]) * { ms: 1, s: 1000, m: 60000, h: 3600000 }[match[2] as 'ms' | 's' | 'm' | 'h'];
+  const ms = Number(match[1]) * { ms: 1, s: 1000, m: 60000, h: 3600000 }[match[2] as 'ms' | 's' | 'm' | 'h'];
+  // Longer values overflow the supervisor's 32-bit timer and would fire at once.
+  if (ms > 2 ** 31 - 1) fail(2, 'usage', 'Duration must not exceed 2147483647 ms (about 596 hours)', field);
+  return ms;
 }
 
 function options(args: string[]) {
@@ -100,7 +103,7 @@ async function probe(kind: string, cwd: string) {
 export async function main(args: string[]): Promise<number> {
   let phase = 'preflight';
   let worktree: Worktree | undefined;
-  let created = false;
+  let created: 'not-created' | 'unknown' | 'created' = 'not-created';
   let runDir: string | undefined;
   let name: string | null = null;
   try {
@@ -150,7 +153,7 @@ export async function main(args: string[]): Promise<number> {
       permissions: 'inherit',
       placement: 'process',
       worktree,
-      worktree_state: created ? 'created' : 'not-created',
+      worktree_state: created,
       skill_version: version,
       cli_version: plan.version,
       argv: [basename(executable(selected.kind)), ...plan.headless!(plan.redactedArgv, '<launch-instruction>')],
@@ -175,8 +178,9 @@ export async function main(args: string[]): Promise<number> {
 
     phase = 'worktree';
     await mkdir(runs, { recursive: true, mode: 0o700 });
-    created = true;
+    created = 'unknown';
     await createWorktree(cwd, worktree);
+    created = 'created';
     selected = { ...selected, cwd: worktree.cwd, resources };
     phase = 'prepare';
     plan = await prepare(selected, []);
@@ -268,7 +272,7 @@ export async function main(args: string[]): Promise<number> {
     );
     return 0;
   } catch (e) {
-    const mutated = created;
+    const mutated = created !== 'not-created';
     const error =
       e instanceof Failure
         ? e
@@ -284,11 +288,11 @@ export async function main(args: string[]): Promise<number> {
         name,
         placement: 'process',
         worktree: worktree ?? null,
-        worktree_state: created ? 'created' : 'not-created',
-        run: runDir && created ? runDir : null,
-        cleanup: created ? 'Inspect the reported worktree, branch and run directory before removing resources or launching again.' : null,
+        worktree_state: created,
+        run: runDir && created === 'created' ? runDir : null,
+        cleanup: mutated ? 'Inspect the reported worktree, branch and run directory before removing resources or launching again.' : null,
       }),
     );
-    return created ? 4 : error.exit;
+    return mutated ? 4 : error.exit;
   }
 }

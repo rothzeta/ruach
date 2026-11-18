@@ -294,7 +294,7 @@ for (const key of ['assignment', 'runs', 'budget']) {
   });
 }
 
-for (const budget of ['0s', '10', '1d', '-5s', '1.5s']) {
+for (const budget of ['0s', '10', '1d', '-5s', '1.5s', '600h']) {
   test(`budget ${budget} is rejected`, async () => {
     const r = await launch(direct, {}, { budget });
     expect(r.exit).toBe(2);
@@ -356,4 +356,12 @@ test('worker.ts start, status, watch and stop work end to end without Herdr', as
   }
   expect(Bun.spawnSync(['pgrep', '-g', String(rec.pgid)]).stdout.toString().trim()).toBe('');
   expect((await lines('calls.jsonl')).filter(call => call.exe === 'herdr')).toEqual([]);
+});
+
+test('a failed worktree creation is reported as uncertain, not created', async () => {
+  const bad = await launch([...direct, '--worktree', '/proc/ruach-nope/wt']);
+  expect(bad.exit).toBe(4);
+  expect(bad.result.worktree_state).toBe('unknown');
+  expect(bad.result.diagnostics[0].code).toBe('worktree_uncertain');
+  expect(await readdir(runs)).toEqual([]);
 });

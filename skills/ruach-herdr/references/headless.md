@@ -30,11 +30,13 @@ The launcher starts a detached supervisor (`scripts/supervise.ts`) that owns the
 
 `<runs>/<name>/` holds `run.json`, `assignment.md`, `output.log` and `private/`. `run.json` (schema_version 1) records name, role, route, kind, model, permissions, `skill_version`, `cli_version`, `supervisor_pid`, `pid`, `pgid`, redacted `argv`, `log`, the assignment source, copy and hash, `handoff`, `budget_ms`, `started_at`, `ended_at`, `exit_code`, `signal`, `end_reason`, `base`, `worktree`, `cwd` and `branch`.
 
-`end_reason` is `exited`, `budget`, `stopped` or `lost`. The supervisor records the end. `stop` records it only when the supervisor is already dead. `status` and `watch` record `lost` when neither the supervisor nor the worker group is alive and no end is recorded. A run recorded in the last 15 seconds with no pid yet is treated as starting. Liveness checks `/proc/<pid>/stat` for the recorded process group, which guards against pid reuse, and requires the supervisor's command line to name `supervise`.
+`end_reason` is `exited`, `budget`, `stopped` or `lost`. The supervisor records the end. `stop` records it only when the supervisor is already dead. `status` and `watch` record `lost` when no process of the run is alive and no end is recorded. A run recorded in the last 15 seconds with no pid yet is treated as starting.
+
+Recorded pids and process groups are never trusted on their own, because the numbers can be reused after a run ends. Once an end is recorded (anything but `lost`), the observers treat the run as having no live processes and `stop` signals nothing. For a run without a recorded end, a process counts only if its start time (from `/proc`) is not earlier than the record's `started_at`; the supervisor and the group leader must also have started within 15 seconds of it. The supervisor is recognised by the run's own `run.json` path in its command line. A group whose members fail these checks is not signalled; `stop` signals only verified members. A run whose processes all fail them is reported as `lost`.
 
 ## status
 
-One pass, one JSON object on stdout (`schema_version`, `mem_available_kb`, `runs`, and `journal_events`, the last 20 journal entries) and a short table on stderr. Per run:
+One pass, one JSON object on stdout (`schema_version`, `mem_available_kb`, `runs`, and `journal_events`, the last 20 entries of `<runs>/events.json` or of `--journal`) and a short table on stderr. Per run:
 
 | Field | Meaning |
 |---|---|
@@ -44,7 +46,7 @@ One pass, one JSON object on stdout (`schema_version`, `mem_available_kb`, `runs
 | `log_bytes`, `last_growth_age_ms`, `stalled` | log size, age of the last write, a running run idle longer than `--stall` |
 | `last_line` | last non-empty line of the last 4 KiB, control characters stripped, 200 characters at most |
 | `commits_ahead` | `git rev-list --count base..branch`, or `null` |
-| `handoff` | `{present, path, sha256, validator}`; `validator` is `{ok, codes}` from the handoff validator run with `--repo`, or `"unavailable"` when the sibling `ruach-handoff` skill is not installed |
+| `handoff` | `{present, path, sha256, validator}`; `validator` is `{ok, codes}` from the handoff validator run with `--repo`, or `"unavailable"` when the sibling `ruach-handoff` skill is not installed. If it is installed without its dependencies, the result is `{ok:false, codes:["DEPENDENCY_UNAVAILABLE"]}`; run `bun install --frozen-lockfile` in `skills/ruach-handoff` (`just install` does) |
 
 The last line is the worker's own output, shown unredacted.
 
@@ -68,6 +70,13 @@ The journal `<runs>/events.json` is `{schema_version, runs, events:[{id,type,nam
 ## stop
 
 `stop --name N` sends SIGTERM to a live supervisor and waits for it to record the end. Any process left in the group then gets SIGTERM to the whole group, and SIGKILL after `--grace`. It then verifies that no live process has that process group and exits 4 if any survive. It records `stopped` when the supervisor did not. Stopping a run that already ended succeeds and signals only stragglers. A descendant that calls `setsid()` leaves the group and is not tracked.
+
+## Known limits
+
+- `stop --grace` applies to signals `stop` sends itself. When the supervisor is alive it runs its own fixed 10 s kill grace, and `stop` waits for it, so a short `--grace` does not shorten that.
+- `status`, `watch` and `stop` each read, change and write `run.json` without a lock. If they race after a supervisor dies, the last writer's end reason (`lost` or `stopped`) wins, and a watcher can journal two `exit` events for that run.
+- The journal lock is reclaimed from a dead watcher without an atomic handover. A lock with no pid is treated as held for 5 s. Two watchers that find the same stale lock at the same instant can still both claim it; run one watcher per journal.
+- Process start times are read from `/proc` with a one-second clock resolution. Off Linux the start-time checks are skipped.
 
 ## Exit codes
 

@@ -8,6 +8,7 @@ import {
   lstatSync,
   mkdirSync,
   readdirSync,
+  realpathSync,
   readFileSync,
   rmSync,
   statSync,
@@ -36,6 +37,10 @@ const fail = (exit: number, code: string, message: string): never => {
   throw new Exit(exit, code, message);
 };
 
+// Kill grace of the supervisor (scripts/supervise.ts); `stop --grace` only applies to direct signalling.
+const SUPERVISOR_GRACE_MS = 10_000;
+const CLAIM_MS = 5_000;
+const MAX_TIMER_MS = 2 ** 31 - 1;
 const durations: Record<string, number> = {
   ms: 1,
   s: 1000,
@@ -46,7 +51,11 @@ function duration(value: string, option: string): number {
   const match = /^(\d+)(ms|s|m|h)$/.exec(value);
   if (!match || Number(match[1]) === 0)
     return fail(2, 'invalid_duration', `--${option} needs an integer with unit ms|s|m|h`);
-  return Number(match[1]) * durations[match[2]];
+  const ms = Number(match[1]) * durations[match[2]];
+  // Longer values overflow the 32-bit timer limit and would fire at once.
+  if (ms > MAX_TIMER_MS)
+    return fail(2, 'invalid_duration', `--${option} must not exceed ${MAX_TIMER_MS} ms`);
+  return ms;
 }
 
 const sleep = (ms: number) => new Promise<void>((done) => setTimeout(done, ms));
@@ -95,20 +104,74 @@ function pidAlive(pid: number): boolean {
   return procStat(pid)?.state !== 'Z';
 }
 
-// The recorded worker pid only counts while it is still in the recorded group;
-// this guards against pid reuse.
+// Start time of a process in epoch ms, from /proc (field 22 in clock ticks since boot).
+// Null when it cannot be established, for example off Linux.
+const TICKS_PER_SECOND = 100;
+let bootMs: number | null | undefined;
+function startedAt(pid: number): number | null {
+  try {
+    if (bootMs === undefined) {
+      const line = readFileSync('/proc/stat', 'utf8').split('\n').find((l) => l.startsWith('btime '));
+      bootMs = line ? Number(line.split(' ')[1]) * 1000 : null;
+    }
+    if (bootMs === null) return null;
+    const text = readFileSync(`/proc/${pid}/stat`, 'utf8');
+    const ticks = Number(text.slice(text.lastIndexOf(')') + 2).split(' ')[19]);
+    return Number.isFinite(ticks) ? bootMs + (ticks / TICKS_PER_SECOND) * 1000 : null;
+  } catch {
+    return null;
+  }
+}
+// Clock tolerance (btime has one-second resolution), and how soon after the record a process
+// that the launcher or supervisor itself started must have appeared.
+const SKEW_MS = 2_000;
+const FOUNDER_MS = STARTUP_MS;
+// A process belongs to a run only if it started after the run did. The supervisor and the group
+// leader are started by the launcher or supervisor within moments of the record, so a pid that
+// began much later is a reused number, not this run's process.
+function belongs(pid: number, rec: RunRecord, founder: boolean): boolean {
+  const began = startedAt(pid);
+  if (began === null) return true;
+  const recorded = Date.parse(rec.started_at);
+  return began >= recorded - SKEW_MS && (!founder || began <= recorded + FOUNDER_MS);
+}
+// Only a run whose end was not recorded (or was recorded as lost) can have live processes to act on.
+const ended = (rec: RunRecord) => rec.ended_at !== null && rec.end_reason !== 'lost';
+
+// The recorded worker pid only counts while it is still in the recorded group and started with the run.
 function workerAlive(rec: RunRecord): boolean {
-  if (!rec.pid || !rec.pgid) return false;
+  if (ended(rec) || !rec.pid || !rec.pgid) return false;
   if (!pidAlive(rec.pid)) return false;
   const stat = procStat(rec.pid);
-  return stat === null ? true : stat.pgid === rec.pgid;
+  if (stat !== null && stat.pgid !== rec.pgid) return false;
+  return belongs(rec.pid, rec, rec.pid === rec.pgid);
 }
 
-// A recorded process only counts as the supervisor while its command line names it.
-function supervisorAlive(rec: RunRecord): boolean {
+// Verified live members of the run's process group.
+function ownGroup(rec: RunRecord): { members: number[]; all: boolean } {
+  if (ended(rec) || !rec.pgid || rec.pgid <= 1) return { members: [], all: true };
+  const found = groupMembers(rec.pgid);
+  const members = found.filter((pid) => belongs(pid, rec, pid === rec.pgid));
+  return { members, all: members.length === found.length };
+}
+
+function sameFile(a: string, b: string): boolean {
+  if (a === b) return true;
+  if (!a.endsWith('run.json')) return false;
+  try {
+    return realpathSync(a) === realpathSync(b);
+  } catch {
+    return false;
+  }
+}
+// A recorded process only counts as the supervisor while its command line names this run's
+// record and it started with the run.
+function supervisorAlive(rec: RunRecord, record: string): boolean {
   const pid = rec.supervisor_pid;
-  if (!pid || !pidAlive(pid)) return false;
-  return commandLine(pid)?.includes('supervise') ?? true;
+  if (ended(rec) || !pid || !pidAlive(pid)) return false;
+  const args = commandLine(pid)?.split('\0') ?? null;
+  if (args !== null && !args.some((arg) => sameFile(arg, record))) return false;
+  return belongs(pid, rec, true);
 }
 function commandLine(pid: number): string | null {
   try {
@@ -296,9 +359,9 @@ async function observeRun(
       now - Date.parse(rec.started_at) < STARTUP_MS;
     const alive =
       starting ||
-      supervisorAlive(rec) ||
+      supervisorAlive(rec, path) ||
       workerAlive(rec) ||
-      (rec.pgid !== null && groupMembers(rec.pgid).length > 0);
+      ownGroup(rec).members.length > 0;
     if (alive) state = 'running';
     else {
       rec = endLost(path);
@@ -435,7 +498,7 @@ const iso = (ms: number) => new Date(ms).toISOString();
 const flat = (v: unknown) => (typeof v === 'string' ? v : v === null ? '-' : String(v));
 
 async function status(argv: string[]): Promise<number> {
-  const a = parse(argv, ['runs', 'name', 'stall']);
+  const a = parse(argv, ['runs', 'name', 'stall', 'journal']);
   const names = selectNames(a.runs, a.names);
   const rows = [];
   for (const name of names) {
@@ -462,7 +525,7 @@ async function status(argv: string[]): Promise<number> {
       },
     });
   }
-  const journalPath = join(a.runs, 'events.json');
+  const journalPath = a.journal;
   let recent: JournalEvent[] = [];
   try {
     recent = readJournal(journalPath, a.runs).events.slice(-20);
@@ -493,11 +556,17 @@ function claimJournal(journal: string): () => void {
       pid = Number(readFileSync(join(lock, 'pid'), 'utf8'));
     } catch {}
     const cmd = Number.isSafeInteger(pid) && pid > 0 ? commandLine(pid) : null;
+    // A claimant creates the lock before it writes its pid: no pid yet means still claiming.
+    let fresh = false;
+    try {
+      fresh = Date.now() - statSync(lock).mtimeMs < CLAIM_MS;
+    } catch {}
     const live =
-      Number.isSafeInteger(pid) &&
-      pid > 0 &&
-      pidAlive(pid) &&
-      (cmd === null || /observe\.ts|worker\.ts/.test(cmd));
+      (!Number.isSafeInteger(pid) && fresh) ||
+      (Number.isSafeInteger(pid) &&
+        pid > 0 &&
+        pidAlive(pid) &&
+        (cmd === null || /observe\.ts|worker\.ts/.test(cmd)));
     if (live) fail(3, 'journal_locked', `Journal is held by live watcher ${pid}`);
     rmSync(lock, { recursive: true, force: true });
   }
@@ -592,19 +661,26 @@ async function stop(argv: string[]): Promise<number> {
   let rec = readRecord(path);
   const pgid = rec.pgid;
   const safe = pgid !== null && pgid > 1 && pgid !== process.pid;
-  const group = () => (safe ? groupMembers(pgid) : []);
+  // Only processes that belong to this run are ever signalled, and none once its end is recorded.
+  const group = () => (safe ? ownGroup(readRecord(path)).members : []);
   const endedNow = () => readRecord(path).ended_at !== null;
+  const hit = (sig: NodeJS.Signals) => {
+    const mine = ownGroup(readRecord(path));
+    // The whole group when every member is verified; otherwise only the verified ones.
+    if (mine.all && mine.members.length > 0) signal(-pgid!, sig);
+    else for (const pid of mine.members) signal(pid, sig);
+  };
 
-  // Prefer the supervisor: it records the end itself.
-  if (rec.ended_at === null && supervisorAlive(rec)) {
+  // Prefer the supervisor: it records the end itself, after its own fixed kill grace.
+  if (rec.ended_at === null && supervisorAlive(rec, path)) {
     signal(rec.supervisor_pid!, 'SIGTERM');
-    await until(() => endedNow() || !supervisorAlive(rec), a.grace * 2 + 3000);
+    await until(() => endedNow() || !supervisorAlive(rec, path), Math.max(a.grace, SUPERVISOR_GRACE_MS) + 3000);
   }
-  // Whatever remains in the group is signalled directly: TERM, then KILL after the grace.
+  // Whatever verified processes remain are signalled directly: TERM, then KILL after the grace.
   if (safe && group().length > 0) {
-    signal(-pgid, 'SIGTERM');
+    hit('SIGTERM');
     if (!(await until(() => group().length === 0, a.grace))) {
-      signal(-pgid, 'SIGKILL');
+      hit('SIGKILL');
       await until(() => group().length === 0, 3000);
     }
   }
@@ -613,7 +689,7 @@ async function stop(argv: string[]): Promise<number> {
     fail(4, 'processes_survive', `Processes ${survivors.join(', ')} survive SIGKILL in group ${pgid}`);
   rec = readRecord(path);
   let recorded = false;
-  if (rec.ended_at === null && !supervisorAlive(rec)) {
+  if (rec.ended_at === null && !supervisorAlive(rec, path)) {
     rec.ended_at = new Date().toISOString();
     rec.end_reason = 'stopped';
     rec.signal = rec.signal ?? 'SIGTERM';
