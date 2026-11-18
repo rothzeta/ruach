@@ -106,6 +106,7 @@ function pidAlive(pid: number): boolean {
 
 // Start time of a process in epoch ms, from /proc (field 22 in clock ticks since boot).
 // Null when it cannot be established, for example off Linux.
+// USER_HZ, the unit of /proc start times, is 100 on mainstream Linux builds; assumed, not read.
 const TICKS_PER_SECOND = 100;
 let bootMs: number | null | undefined;
 function startedAt(pid: number): number | null {
@@ -151,7 +152,12 @@ function workerAlive(rec: RunRecord): boolean {
 function ownGroup(rec: RunRecord): { members: number[]; all: boolean } {
   if (ended(rec) || !rec.pgid || rec.pgid <= 1) return { members: [], all: true };
   const found = groupMembers(rec.pgid);
-  const members = found.filter((pid) => belongs(pid, rec, pid === rec.pgid));
+  // Ownership is decided from the leader (pid == pgid). A live leader that did not start with the
+  // run means the number was reused: the whole group is foreign, whatever its children started.
+  if (found.includes(rec.pgid) && !belongs(rec.pgid, rec, true)) return { members: [], all: true };
+  // With the leader gone the kernel keeps the number reserved while members exist, so those
+  // members cannot belong to a reused group; each only needs to have started with the run.
+  const members = found.filter((pid) => belongs(pid, rec, false));
   return { members, all: members.length === found.length };
 }
 
@@ -562,7 +568,7 @@ function claimJournal(journal: string): () => void {
       fresh = Date.now() - statSync(lock).mtimeMs < CLAIM_MS;
     } catch {}
     const live =
-      (!Number.isSafeInteger(pid) && fresh) ||
+      ((!Number.isSafeInteger(pid) || pid <= 0) && fresh) ||
       (Number.isSafeInteger(pid) &&
         pid > 0 &&
         pidAlive(pid) &&

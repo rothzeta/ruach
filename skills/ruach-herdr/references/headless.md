@@ -32,7 +32,7 @@ The launcher starts a detached supervisor (`scripts/supervise.ts`) that owns the
 
 `end_reason` is `exited`, `budget`, `stopped` or `lost`. The supervisor records the end. `stop` records it only when the supervisor is already dead. `status` and `watch` record `lost` when no process of the run is alive and no end is recorded. A run recorded in the last 15 seconds with no pid yet is treated as starting.
 
-Recorded pids and process groups are never trusted on their own, because the numbers can be reused after a run ends. Once an end is recorded (anything but `lost`), the observers treat the run as having no live processes and `stop` signals nothing. For a run without a recorded end, a process counts only if its start time (from `/proc`) is not earlier than the record's `started_at`; the supervisor and the group leader must also have started within 15 seconds of it. The supervisor is recognised by the run's own `run.json` path in its command line. A group whose members fail these checks is not signalled; `stop` signals only verified members. A run whose processes all fail them is reported as `lost`.
+Recorded pids and process groups are never trusted on their own, because the numbers can be reused after a run ends. Once an end is recorded (anything but `lost`), the observers treat the run as having no live processes and `stop` signals nothing. For a run without a recorded end, a process counts only if its start time (from `/proc`) is not earlier than the record's `started_at`; the supervisor and the group leader must also have started within 15 seconds of it. The supervisor is recognised by the run's own `run.json` path in its command line. Group ownership is decided from the leader: a live leader that fails the check makes the whole group foreign, children included. A run with no verified process is reported as `lost`.
 
 ## status
 
@@ -69,7 +69,7 @@ The journal `<runs>/events.json` is `{schema_version, runs, events:[{id,type,nam
 
 ## stop
 
-`stop --name N` sends SIGTERM to a live supervisor and waits for it to record the end. Any process left in the group then gets SIGTERM to the whole group, and SIGKILL after `--grace`. It then verifies that no live process has that process group and exits 4 if any survive. It records `stopped` when the supervisor did not. Stopping a run that already ended succeeds and signals only stragglers. A descendant that calls `setsid()` leaves the group and is not tracked.
+`stop --name N` sends SIGTERM to a live supervisor and waits for it to record the end. Any verified process of the run still alive then gets SIGTERM (the whole group when every member is verified, otherwise the verified members one by one), and SIGKILL after `--grace`. It then verifies that none survive and exits 4 if any do. It records `stopped` when the supervisor did not. Stopping a run whose end is already recorded succeeds and signals nothing. If the group's leader is alive but did not start with the run, the process group number was reused and the whole group is treated as foreign: it is never signalled and the run reads `lost`. If the leader is gone, the remaining members are survivors of the run, each checked against the run's start time. A descendant that calls `setsid()` leaves the group and is not tracked.
 
 ## Known limits
 

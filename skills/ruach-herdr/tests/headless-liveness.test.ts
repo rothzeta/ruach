@@ -119,3 +119,65 @@ test('a journal lock with no pid yet is held by a watcher that is still claiming
   const r = await observe('watch', '--runs', runs, '--interval', '100ms', '--timeout', '1s');
   expect(r.code).toBe(3);
 });
+
+// A reused group whose leader has children: the whole group is foreign.
+async function strangerGroup() {
+  const leader = await stranger(['bash', '-c', 'sleep 301 & sleep 302 & wait']);
+  await Bun.sleep(200);
+  const children = Array.from(new Bun.Glob('[0-9]*').scanSync({ cwd: '/proc', onlyFiles: false }))
+    .map(Number)
+    .filter((pid) => {
+      try {
+        const stat = readFileSync(`/proc/${pid}/stat`, 'utf8');
+        return Number(stat.slice(stat.lastIndexOf(')') + 2).split(' ')[2]) === leader.pid && pid !== leader.pid;
+      } catch {
+        return false;
+      }
+    });
+  expect(children.length).toBe(2);
+  return { leader, children };
+}
+
+test('a reused group with a leader and children reads lost and survives stop entirely', async () => {
+  const runs = runsDir();
+  const { leader, children } = await strangerGroup();
+  record(runs, 'reused', { pid: leader.pid, pgid: leader.pid });
+  const status = await observe('status', '--runs', runs);
+  expect(JSON.parse(status.out).runs[0]).toMatchObject({ state: 'lost', end_reason: 'lost' });
+  record(runs, 'reused2', { pid: leader.pid, pgid: leader.pid });
+  const stop = await observe('stop', '--runs', runs, '--name', 'reused2', '--grace', '300ms');
+  expect(stop.code).toBe(0);
+  for (const pid of [leader.pid, ...children]) expect(alive(pid)).toBe(true);
+});
+
+test('with the leader gone, remaining members that started with the run are survivors and are stopped', async () => {
+  const runs = runsDir();
+  const proc = Bun.spawn(['bash', '-c', 'sleep 303 & disown; exec sleep 304'], { detached: true, stdin: 'ignore', stdout: 'ignore', stderr: 'ignore' });
+  spawned.push(proc);
+  await Bun.sleep(200);
+  const pgid = proc.pid;
+  record(runs, 'orphans', { pid: pgid, pgid, started_at: iso(Date.now() - 1000) });
+  process.kill(pgid, 'SIGKILL'); // the leader dies; its child keeps the group number reserved
+  await Bun.sleep(200);
+  const stop = await observe('stop', '--runs', runs, '--name', 'orphans', '--grace', '300ms');
+  expect(stop.code).toBe(0);
+  const left = Array.from(new Bun.Glob('[0-9]*').scanSync({ cwd: '/proc', onlyFiles: false })).filter((p) => {
+    try {
+      const stat = readFileSync(`/proc/${p}/stat`, 'utf8');
+      const rest = stat.slice(stat.lastIndexOf(')') + 2).split(' ');
+      return rest[0] !== 'Z' && Number(rest[2]) === pgid;
+    } catch {
+      return false;
+    }
+  });
+  expect(left).toEqual([]);
+});
+
+test('a journal lock whose pid file is empty is still being claimed', async () => {
+  const runs = runsDir();
+  record(runs, 'w1', { ended_at: iso(Date.now()), exit_code: 0, end_reason: 'exited' });
+  mkdirSync(join(runs, 'events.json.lock'));
+  writeFileSync(join(runs, 'events.json.lock', 'pid'), '');
+  const r = await observe('watch', '--runs', runs, '--interval', '100ms', '--timeout', '1s');
+  expect(r.code).toBe(3);
+});
