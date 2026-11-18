@@ -25,3 +25,6 @@ State: awaiting-workers
 - review-1 assigned to headless-review (ws wY0, pane wY0:p1, session a73349da-0f09-4d18-83e1-fb349c260c55, branch ruach/headless-review, temp /tmp/ruach-herdr-njG93z). Trust dialog answered under owner's 'you can trust them'.
 - headless-impl-a kept for possible fix loop (correction budget: 2).
 - Next: review report -> fixes or live smoke (OpenCode; needs paid-run approval consideration) -> final report.
+
+## Update (review-1 handled)
+- review-1 (889ca5e on ruach/headless-review): changes requested on bf40173. Blocking: B1 (stale pgid/pid trust, reproduced), D1 (just check fails at 8adc557 on handoff link). Optional O1-O5. Disposition: handled; correction outcome B1/D1 cycle 1 of 2 -> impl-a-3 sent to headless-impl-a. Re-review required on the updated revision. headless-review session kept for re-review.
