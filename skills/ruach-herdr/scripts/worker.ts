@@ -196,6 +196,18 @@ function assignmentReadiness(
       : {}),
   };
 }
+// Headless commands never need Herdr: dispatch before any Herdr probe or HERDR_ENV read.
+{
+  const argv = process.argv.slice(2);
+  const place = argv.indexOf('--placement');
+  if (['status', 'watch', 'stop'].includes(argv[0])) {
+    // Resolved at run time: ./observe is delivered by the observer unit.
+    const module = './observe';
+    process.exit(await (await import(module)).main(argv));
+  }
+  if (argv[0] === 'start' && place >= 0 && argv[place + 1] === 'process' && !argv.includes('--help') && !argv.includes('-h'))
+    process.exit(await (await import('./headless')).main(argv.slice(1)));
+}
 let state: 'not-submitted' | 'started' | 'unknown' | 'awaiting-input' =
   'not-submitted';
 let phase = 'preflight',

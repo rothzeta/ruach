@@ -51,4 +51,22 @@ export interface Plan {
   configReader?: 'daemon' | 'stdio';
   environment?: Record<string,string>;
   materialize?: (temp: string) => Promise<string[]>;
+  // Headless (process placement): applied to the materialized argv. Only adapters with a verified
+  // non-interactive mode define it. The instruction is the single launcher-owned launch message.
+  headless?: (argv: string[], instruction: string) => string[];
+}
+export type EndReason = 'exited' | 'budget' | 'stopped' | 'lost';
+// run.json, schema_version 1 (docs/design/headless-placement-plan.md "Run directory and record").
+export interface RunRecord {
+  schema_version: 1;
+  name: string; role: string; route: string | null; kind: Kind; model: string; effort: string | null;
+  permissions: Permissions; placement: 'process';
+  skill_version: string; cli_version: string;
+  supervisor_pid: number | null; pid: number | null; pgid: number | null;
+  argv: string[]; log: string;
+  assignment: { source: string; copy: string; sha256: string };
+  handoff: string | null; budget_ms: number;
+  started_at: string; ended_at: string | null; exit_code: number | null; signal: string | null;
+  end_reason: EndReason | null;
+  base: string; worktree: string; cwd: string; branch: string;
 }

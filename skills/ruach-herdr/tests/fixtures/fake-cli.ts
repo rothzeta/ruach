@@ -128,12 +128,12 @@ if(exe==='herdr') {
   } else process.exit(2);
 } else if(args.includes('--help')) {
   if (exe === 'agy') {
-    console.error(data.agyMissingFlag ? '--model' : '--model --add-dir');
+    console.error((data.agyMissingFlag ? '--model' : '--model --add-dir') + (data.agyNoPrint ? '' : ' -p --print-timeout'));
     process.exit(0);
   }
   if(exe==='pi'){console.log(data.piMissingFlag?'--model':'--provider --model --thinking --extension --skill --offline --list-models');process.exit(0);}
   if(exe==='goose'){console.log(args[0]==='session'?(data.gooseMissingFlag?'--model':'--system --provider --model'):'session');process.exit(0);}
-  console.log('--model --config --cd --effort --settings --add-dir --no-alt-screen --sandbox --ask-for-approval --verbose'+(data.noAutoReview?'':' --permission-mode --approve-for-me')+(exe==='opencode'&&!data.opencodeNoStandalone?' --standalone':''));
+  console.log('--model --config --cd --effort --settings --add-dir --no-alt-screen --sandbox --ask-for-approval --verbose'+(data.noAutoReview?'':' --permission-mode --approve-for-me')+(exe==='opencode'&&!data.opencodeNoStandalone?' --standalone':'')+(exe==='opencode'&&args[0]==='run'&&!data.opencodeRunNoAgent?' --agent':''));
 } else if(args.includes('--version'))console.log(exe==='claude'?'2.1.289':exe==='codex'?'0.160.0':exe==='pi'?(data.piVersion??'1.4.0'):exe==='goose'?(data.gooseVersion??'1.56.0'):exe==='opencode'?(data.opencodeVersion??'2.1.4'):exe==='agy'?(data.agyVersion??'1.4.7'):'1.0.0');
 else if (exe === 'agy' && args.join(' ') === 'models') {
   if (data.agyCatalogFailure) { console.error(data.leak ?? 'native catalog unavailable'); process.exit(1); }
@@ -173,7 +173,27 @@ else if(exe==='opencode'&&args[0]==='serve') {
   process.stdin.resume();process.stdin.on('end',()=>{server.stop(true);process.exit(0);});
   await new Promise(()=>{});
 }
-else if(args.join(' ')==='app-server daemon version') {
+else if((exe==='opencode'&&args[0]==='run')||(exe==='agy'&&args.includes('-p'))) {
+  // Headless native run: behavior.headless = {lines,delayMs,exit,hang,ignoreTerm,grandchild,handoff:{path,content}}.
+  const h=data.headless??{};
+  const stat=readFileSync('/proc/self/stat','utf8').slice(readFileSync('/proc/self/stat','utf8').lastIndexOf(')')+2).split(' ');
+  const input=await Bun.stdin.text();
+  appendFileSync(join(root,'headless-launches.jsonl'),JSON.stringify({
+    exe,args,cwd:process.cwd(),pid:process.pid,ppid:Number(stat[1]),pgid:Number(stat[2]),stdinBytes:input.length,
+    herdrEnv:Object.keys(process.env).filter(key=>key.startsWith('HERDR_')),
+    fixtureEnv:process.env.RUACH_HEADLESS_LAUNCH!==undefined,
+    config:process.env.OPENCODE_CONFIG_CONTENT===undefined?null:JSON.parse(process.env.OPENCODE_CONFIG_CONTENT),
+  })+'\n');
+  if(h.ignoreTerm)process.on('SIGTERM',()=>{});
+  if(h.grandchild) {
+    const child=Bun.spawn([process.execPath,'-e','setInterval(()=>{},1000)'],{stdio:['ignore','ignore','ignore']});
+    appendFileSync(join(root,'headless-grandchild.pid'),child.pid+'\n');child.unref();
+  }
+  for(let i=0;i<(h.lines??0);i++){console.log('line '+i);if(h.delayMs)await new Promise(r=>setTimeout(r,h.delayMs));}
+  if(h.handoff){mkdirSync(join(process.cwd(),h.handoff.path,'..'),{recursive:true});writeFileSync(join(process.cwd(),h.handoff.path),h.handoff.content);}
+  if(h.hang)await new Promise(()=>{setInterval(()=>{},1000);});
+  process.exit(h.exit??0);
+} else if(args.join(' ')==='app-server daemon version') {
   if(data.daemonMissing)process.exit(1);
   out({status:'running',socketPath:join(root,'native.sock'),cliVersion:'0.160.0',appServerVersion:data.daemonMismatch?'0.159.0':'0.160.0'});
 } else if(exe==='codex'&&args.join(' ')==='app-server --listen stdio://') {

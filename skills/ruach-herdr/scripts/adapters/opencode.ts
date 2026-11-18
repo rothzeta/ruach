@@ -294,5 +294,7 @@ export async function prepare(s: Selection, _pass: string[]): Promise<Plan> {
       );
       return ['--standalone'];
     },
+    // `opencode run` takes its one turn from argv; model, variant and role stay in the verified config.
+    headless: (argv, instruction) => ['run', ...argv, '--agent', id, instruction],
   };
 }

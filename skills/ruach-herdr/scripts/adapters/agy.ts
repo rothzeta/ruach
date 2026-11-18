@@ -90,5 +90,7 @@ export async function prepare(s: Selection, _pass: string[]): Promise<Plan> {
       for (const skill of technical) await symlink(skill.path, join(skills, skill.name), 'dir');
       return argv(temporary);
     },
+    // `agy -p` takes its one turn from argv. The exact-version gate above still applies.
+    headless: (args, instruction) => [...args, '-p', instruction],
   };
 }
