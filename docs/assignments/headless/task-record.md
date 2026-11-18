@@ -37,3 +37,9 @@ State: awaiting-workers
 
 ## Update (correction cycle 2 done)
 - impl-a-4 handled: candidate/tested 3b68a8d (HEAD b2ff0e1 handoff); tests 362/101, just check, release-check pass. review-3 assigned to headless-review. Correction budget for B1: 2 of 2 used; if review-3 still blocks -> stop and escalate.
+
+## Update (review passed; final)
+- review-3 (8ded1f4 on ruach/headless-review): no blocking finding on 3b68a8d. Handled.
+- Candidate: branch ruach/headless-impl-a, code revision 3b68a8d927f2ac4304db944d74285c3fc8c58250, HEAD b2ff0e1 (docs/handoff only). Checks at that revision: skill bun test 362 pass, just check, root test 101 pass, release-check ok.
+- Not done: live smoke (needs owner approval for paid OpenCode run; Agy blocked by 1.4.7 pin vs host 1.5.11, needs authorized 1.5.x live verification). No merge/push/tag/release (need separate owner approval).
+- Released: sessions/workspaces headless-architect (wYX), impl-b (wYZ), impl-a (wYY), review (wY0) closed; temp dirs removed; worktrees for architect, impl-b, review removed (branches kept: ruach/headless-architect, ruach/headless-impl-b, ruach/headless-review hold reports). Retained: worktree /opt/dev/ruach-worktrees/ruach-coordinator-worktrees/headless-impl-a (candidate checkout).
