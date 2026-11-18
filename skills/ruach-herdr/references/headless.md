@@ -14,6 +14,18 @@ bun scripts/worker.ts stop   --runs DIR --name N [--grace DUR]
 
 Durations are integers with a unit `ms|s|m|h`. Defaults: `--stall 10m`, `--interval 5s`, `--grace 10s`, `--journal <runs>/events.json`. The observers are also runnable directly as `bun scripts/observe.ts <command> …`.
 
+## start
+
+```sh
+bun scripts/worker.ts start --placement process --name N --role R --cwd DIR --runs DIR \
+  --assignment FILE --budget DUR [--handoff PATH] [--route ID | --kind K --model M [--effort E]] \
+  [--repo|--resources|--catalogs DIR] [--worktree DIR] [--branch NAME] [--base REF] [--require-version X.Y.Z] [--dry-run]
+```
+
+`--runs`, `--assignment` and `--budget` are required. `--handoff` is relative to the worker's cwd. Every run gets a fresh worktree and branch; a run name that already exists in `--runs` is rejected. `--temp-dir`, native pass-through (`--`) and `--permissions auto-review` are rejected. Only OpenCode and Agy support process placement; any other kind exits 3 `unsupported_placement` before anything is created, and so does a failed `--require-version`. Agy stays gated by its exact version pin.
+
+The launcher starts a detached supervisor (`scripts/supervise.ts`) that owns the worker's process group: stdin is closed, stdout and stderr go to `output.log`, and `HERDR_*` is removed from the environment. At the budget, or on SIGTERM to the supervisor, it sends SIGTERM to the group and SIGKILL after a fixed 10 s grace (not configurable at start). When the worker exits it SIGKILLs the group to reap descendants. The launch payload reaches the supervisor in the internal variable `RUACH_HEADLESS_LAUNCH`, which is removed from the worker's environment and never written to disk; it is not an interface. Start exits 0 once the supervisor records the pid (4 `spawn_uncertain` after 5 s), and prints `run`, `pid`, `pgid` and the redacted argv.
+
 ## Run directory and record
 
 `<runs>/<name>/` holds `run.json`, `assignment.md`, `output.log` and `private/`. `run.json` (schema_version 1) records name, role, route, kind, model, permissions, `skill_version`, `cli_version`, `supervisor_pid`, `pid`, `pgid`, redacted `argv`, `log`, the assignment source, copy and hash, `handoff`, `budget_ms`, `started_at`, `ended_at`, `exit_code`, `signal`, `end_reason`, `base`, `worktree`, `cwd` and `branch`.

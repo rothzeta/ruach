@@ -314,3 +314,46 @@ test('an unreadable assignment fails before any mutation', async () => {
   expect(r.exit).toBe(2);
   await noMutation();
 });
+
+// End to end through worker.ts: start, status, watch and stop, with HERDR_ENV unset and no herdr on PATH.
+async function observe(...args: string[]) {
+  const proc = Bun.spawn([process.execPath, worker, ...args], {
+    cwd: root, stdout: 'pipe', stderr: 'pipe',
+    env: { ...process.env, HOME: home, PATH: bin, FIXTURE_ROOT: root, HERDR_ENV: undefined } as unknown as Record<string, string>,
+  });
+  const [stdout, stderr, exit] = await Promise.all([new Response(proc.stdout).text(), new Response(proc.stderr).text(), proc.exited]);
+  return { exit, stdout, stderr };
+}
+test('worker.ts start, status, watch and stop work end to end without Herdr', async () => {
+  behavior.headless = { exit: 0, handoff: { path: 'docs/reports/w1.md', content: 'task: x\n' } };
+  const first = await launch([...direct, '--handoff', 'docs/reports/w1.md']);
+  expect(first.exit, first.stderr).toBe(0);
+  await ended();
+  const status = await observe('status', '--runs', runs);
+  expect(status.exit, status.stderr).toBe(0);
+  const report = JSON.parse(status.stdout);
+  expect(report.runs[0]).toMatchObject({ name: 'w1', state: 'exited', end_reason: 'exited', exit_code: 0 });
+  const seen: string[] = [];
+  for (let i = 0; i < 4; i++) {
+    const w = await observe('watch', '--runs', runs, '--interval', '100ms', '--timeout', '3s');
+    if (w.exit === 5) break;
+    expect(w.exit, w.stderr).toBe(0);
+    seen.push(JSON.parse(w.stdout).type);
+  }
+  expect(seen).toContain('exit');
+  expect(new Set(seen).size).toBe(seen.length);
+
+  behavior.headless = { hang: true, grandchild: true };
+  const hung = await launch(direct, {}, { name: 'w2' });
+  expect(hung.exit, hung.stderr).toBe(0);
+  const rec = await record('w2');
+  const stop = await observe('stop', '--runs', runs, '--name', 'w2', '--grace', '2s');
+  expect(stop.exit, stop.stderr).toBe(0);
+  expect((await record('w2')).end_reason).toBe('stopped');
+  expect(await dead(rec.pid)).toBe(true);
+  for (const pid of (await readFile(join(root, 'headless-grandchild.pid'), 'utf8')).split('\n').filter(Boolean)) {
+    expect(await dead(Number(pid))).toBe(true);
+  }
+  expect(Bun.spawnSync(['pgrep', '-g', String(rec.pgid)]).stdout.toString().trim()).toBe('');
+  expect((await lines('calls.jsonl')).filter(call => call.exe === 'herdr')).toEqual([]);
+});

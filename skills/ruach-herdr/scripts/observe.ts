@@ -19,39 +19,9 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { claim, hash, save } from './journal';
 import { run } from './process';
+import type { RunRecord } from './contracts';
 
-// Identical to the RunRecord in the launcher's contracts.ts (frozen run.json schema 1).
-// Remove this copy and import the shared type when both units are integrated.
-export type RunRecord = {
-  schema_version: 1;
-  name: string;
-  role: string;
-  route: string | null;
-  kind: string;
-  model: string;
-  effort: string | null;
-  permissions: string;
-  placement: 'process';
-  skill_version: string;
-  cli_version: string | null;
-  supervisor_pid: number | null;
-  pid: number | null;
-  pgid: number | null;
-  argv: string[];
-  log: string;
-  assignment: { source: string; copy: string; sha256: string };
-  handoff: string | null;
-  budget_ms: number;
-  started_at: string;
-  ended_at: string | null;
-  exit_code: number | null;
-  signal: string | null;
-  end_reason: 'exited' | 'budget' | 'stopped' | 'lost' | null;
-  base: string | null;
-  worktree: string | null;
-  cwd: string;
-  branch: string | null;
-};
+export type { RunRecord };
 
 class Exit extends Error {
   constructor(
