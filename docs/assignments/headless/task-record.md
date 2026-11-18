@@ -19,3 +19,9 @@ State: awaiting-workers
 - impl-a report: complete, tests 323 pass at 770dd2a. impl-b report: complete, candidate 123adcd (faa4464 handoff), 319/101 pass. Dispositions: handled. Neither reviewed yet (review: not-run).
 - Follow-up impl-a-2 (docs/assignments/headless/impl-a-2.md) sent to headless-impl-a: integrate B, verify combined, conditional Unit C (Agy pin). Session headless-impl-b: handoff committed, no further work -> close; worktree kept until integration merges its branch.
 - Next: on impl-a-2 done, assign independent Reviewer (opus) to the combined revision; then live smoke (OpenCode only unless Agy unblocked) as separate authorized assignment with scratch repo.
+
+## Update (integration done)
+- impl-a-2 report handled: candidate/tested bf40173ab888e6ca852d82dc7358a22cd8ecaa6f (HEAD 8adc557 handoff only), 347/101 tests, just check, release-check pass. Unit C: Agy pin unchanged; Agy BLOCKED (needs authorized 1.5.x live model session). 
+- review-1 assigned to headless-review (ws wY0, pane wY0:p1, session a73349da-0f09-4d18-83e1-fb349c260c55, branch ruach/headless-review, temp /tmp/ruach-herdr-njG93z). Trust dialog answered under owner's 'you can trust them'.
+- headless-impl-a kept for possible fix loop (correction budget: 2).
+- Next: review report -> fixes or live smoke (OpenCode; needs paid-run approval consideration) -> final report.
