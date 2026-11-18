@@ -1,6 +1,6 @@
 # ADR-0002: Headless process placement takes its assignment at launch
 
-Status: proposed by architect assignment `headless/architect-1`, 2026-11-18. The Coordinator or owner accepts it.
+Status: accepted 2026-11-18 by the Coordinator on the owner's delegation (proposed by architect assignment `headless/architect-1`, 2026-11-18). Forwarding headless events into the Codex queue is deferred.
 
 ## Context
 

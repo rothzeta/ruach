@@ -1,20 +1,11 @@
 #!/usr/bin/env bun
 // External lifecycle bridge, inspired by Sandalphon's Round9 monitor/remote scripts.
 // This is separate from worker.ts: it never launches, replaces or closes an agent.
-import { createHash, randomUUID } from 'node:crypto';
-import {
-  closeSync,
-  existsSync,
-  fsyncSync,
-  mkdirSync,
-  openSync,
-  readFileSync,
-  renameSync,
-  rmSync,
-  writeFileSync,
-} from 'node:fs';
+import { randomUUID } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
+import { claim, hash, save } from './journal';
 import { run } from './process';
 import { CodexContinuation } from './wait-codex';
 
@@ -116,8 +107,6 @@ const sameIdentity = (a: Identity | undefined, b: Identity) =>
   a.pane === b.pane &&
   a.session === b.session;
 const ready = (a: Agent) => ['idle', 'done'].includes(a.agent_status);
-const hash = (value: unknown) =>
-  createHash('sha256').update(JSON.stringify(value)).digest('hex');
 function identity(value: any): boolean {
   return (
     value &&
@@ -172,26 +161,6 @@ export function readRecord(path: string): WaitRecord {
     );
   return r;
 }
-// Rename plus fsync: an event or uncertain submission is durable before any external effect.
-function save(path: string, value: unknown) {
-  mkdirSync(dirname(path), { recursive: true, mode: 0o700 });
-  const tmp = path + '.partial',
-    fd = openSync(tmp, 'w', 0o600);
-  try {
-    writeFileSync(fd, JSON.stringify(value, null, 2) + '\n');
-    fsyncSync(fd);
-  } finally {
-    closeSync(fd);
-  }
-  renameSync(tmp, path);
-  const dir = openSync(dirname(path), 'r');
-  try {
-    fsyncSync(dir);
-  } finally {
-    closeSync(dir);
-  }
-}
-
 function recordObservation(
   j: Journal,
   r: WaitRecord,
@@ -502,18 +471,6 @@ export class HerdrTransport implements Transport {
   }
 }
 
-function claim(path: string) {
-  const lock = path + '.lock';
-  try {
-    mkdirSync(lock, { mode: 0o700 });
-  } catch {
-    throw new Error(
-      'Watcher lock exists; verify recorded PID has ended before removing the lock',
-    );
-  }
-  writeFileSync(resolve(lock, 'pid'), String(process.pid));
-  return () => rmSync(lock, { recursive: true });
-}
 export async function main(argv: string[], continuation?: Continuation) {
   const { values, positionals } = parseArgs({
     args: argv,

@@ -1,6 +1,6 @@
 # External waiting
 
-The Coordinator ends its turn when only delegated work remains. **Do not set a Coordinator wait timer.** Healthy waiting makes no wake submissions and no Coordinator model calls. `worker.ts` still only launches workers; `scripts/waiting.ts` is a separate external process and never launches, replaces, restarts or closes sessions.
+The Coordinator ends its turn when only delegated work remains. **Do not set a Coordinator wait timer.** Healthy waiting makes no wake submissions and no Coordinator model calls. For Herdr workers `worker.ts` still only launches (headless process runs have their own observers; see [headless runs](headless.md)); `scripts/waiting.ts` is a separate external process and never launches, replaces, restarts or closes sessions.
 
 Consumer integrations reuse the canonical watcher's event journal, delivery, retry and acknowledgement logic. Harness adapters supply verified native session identity and continuation operations. They do not implement separate retry or event-handling policies. `HerdrTransport` accepts a small `Continuation` adapter; its default remains the verified Codex queue implementation. Missing authoritative native identity is a capability failure, never permission to relax identity validation.
 

@@ -1,7 +1,7 @@
 ---
 name: ruach-herdr
-description: Resolve a repository role and model route, prepare native harness instructions, and start one named worker in a background Git worktree workspace. Supports an explicitly requested sibling pane. Use for an authorized worker launch; excludes assignments, monitoring, prompts, evaluation, and benchmarks.
-compatibility: Requires Bun, Git, Herdr with the selected kind, and its native CLI (Claude, Codex, OpenCode v2.1.4+, Pi v1.4+, Goose v1.56+ or Agy v1.4.7). Run `bun install --frozen-lockfile` in the skill directory first.
+description: Resolve a repository role and model route, prepare native harness instructions, and start one named worker in a background Git worktree workspace. Supports an explicitly requested sibling pane, and headless process placement with status, watch and stop observers for the runs it started. Use for an authorized worker launch; excludes Herdr-placement assignments and prompts, evaluation, and benchmarks.
+compatibility: Requires Bun, Git and the selected native CLI; Herdr placements also require Herdr with the selected kind. Process placement and its observers need no Herdr. Supported CLIs: Claude, Codex, OpenCode v2.1.4+, Pi v1.4+, Goose v1.56+ or Agy v1.4.7. Run `bun install --frozen-lockfile` in the skill directory first.
 ---
 
 # Ruach Herdr
@@ -15,7 +15,7 @@ bun test
 
 The test suite binds local Unix-domain sockets to simulate native config reads. Its sandbox must permit socket binding; a prerequisite probe fails immediately with an explanation when binding is denied. Tests use temporary HOME/config directories and fake CLIs; they do not silently skip unsupported environments.
 
-`resolve` without `--offline`, `start --dry-run`, and `start` require an authorized live Herdr session (`HERDR_ENV=1` and readable live names), plus the selected native prerequisites. Default worktree placement does not require a caller pane ID or layout. Resolve effective selection or prepare a launch without creating worktrees, launch material or workspaces:
+For Herdr placements, `resolve` without `--offline`, `start --dry-run`, and `start` require an authorized live Herdr session (`HERDR_ENV=1` and readable live names), plus the selected native prerequisites. Default worktree placement does not require a caller pane ID or layout. Resolve effective selection or prepare a launch without creating worktrees, launch material or workspaces:
 
 ```sh
 bun scripts/worker.ts resolve --name task-worker --role implementer --cwd /path/to/worktree
@@ -42,7 +42,7 @@ bun scripts/worker.ts start --name task-worker --role implementer --cwd /path/to
 
 Preflight checks the native route, destination, branch and resolved base before creating anything. Native configuration is read again in the actual worktree before startup, so project settings and relative native arguments use the worker's checkout. Dry-run reports the planned destination and pinned commit, but inspects native configuration in the source cwd because the destination does not yet exist. A failure after worktree creation returns exit 4 with recovery information and preserves the checkout and branch.
 
-`--placement pane` explicitly requests a sibling pane in the supplied cwd. Only this mode requires `HERDR_PANE_ID` and readable caller layout. It splits once with `--no-focus`; worktree-specific options are invalid in this mode. Both modes preserve executable PATH and harness configuration roots in the new terminal. Neither sends a task prompt or retries.
+`--placement pane` explicitly requests a sibling pane in the supplied cwd. Only this mode requires `HERDR_PANE_ID` and readable caller layout. It splits once with `--no-focus`; worktree-specific options are invalid in this mode. Both modes preserve executable PATH and harness configuration roots in the new terminal. Neither Herdr placement sends a task prompt or retries.
 
 Large prepared argv uses a private bootstrap to avoid terminal canonical-input truncation. Agy uses that same binding for every argv length so its exact-version preflight and actual executable agree. After shell initialization, `pane run` sources a private POSIX shell function that binds the declared kind to its absolute bootstrap; `pane wait-output` confirms a marker emitted only by that file. It does not depend on inherited PATH order or disable startup customization. The single named `agent start` still owns same-pane readiness. The helper restores the explicitly forwarded native environment and execs the probed absolute executable with complete prepared argv. Ready or blocked-input acceptance additionally requires the private payload receipt and matching pane foreground process group; an unrelated default native process cannot pass. User argument text stays JSON data. Other harnesses retain their existing size-based direct/bootstrap selection; no general short-command executable fix is claimed. Preflight verifies Bun `process.execve`, supported Herdr primitives and a safely short setup path. Resolve/dry-run create no bootstrap. Retain reported private material after active or uncertain startup for Coordinator cleanup. See [transport and lifecycle evidence](references/adapters.md#lifecycle-and-failure).
 
@@ -87,4 +87,14 @@ Without a daemon, normal Codex resolve/dry-run may initialize Codex runtime file
 
 Consumer wrappers resolve consumer permission policy before launch-space mutation and pass the effective mode explicitly to the portable launcher. Reject a conflicting request. Resolve, dry-run and start must use the same policy. Adapter capability checks remain mandatory. Native pass-through flags must not override the resolved requirement. Report the effective mode and policy source in preflight evidence; keep permissions out of model/effort catalogs.
 
-The separate [external waiting integration](references/waiting.md) lives beside this launcher for installation portability. It does not extend `worker.ts` or this skill's launch-only invocation contract; the Coordinator uses it through its parking guidance. Consumer integrations reuse the canonical watcher's event journal, delivery, retry and acknowledgement logic. Harness adapters supply verified native session identity and continuation operations. They do not implement separate retry or event-handling policies.
+The separate [external waiting integration](references/waiting.md) lives beside this launcher for installation portability. It does not extend `worker.ts` or the Herdr placements' launch-only invocation contract; the Coordinator uses it through its parking guidance. Consumer integrations reuse the canonical watcher's event journal, delivery, retry and acknowledgement logic. Harness adapters supply verified native session identity and continuation operations. They do not implement separate retry or event-handling policies.
+
+## Headless runs
+
+`worker.ts start --placement process` runs an OpenCode or Agy worker without Herdr, and `worker.ts status|watch|stop` observe and end those runs. Unlike the Herdr placements, process placement takes its assignment at launch, because a headless CLI has no session to send a prompt to afterwards. See [headless runs](references/headless.md) and ADR-0002 (`docs/adr/0002-headless-placement-and-prompt-at-launch.md` in the Ruach source repository). Pin consumers with `--require-version 0.3.0`.
+
+```sh
+bun scripts/worker.ts status --runs DIR [--name N]... [--stall 10m]
+bun scripts/worker.ts watch  --runs DIR [--interval 5s] [--timeout DUR] [--stall 10m]
+bun scripts/worker.ts stop   --runs DIR --name N [--grace 10s]
+```

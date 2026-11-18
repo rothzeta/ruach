@@ -1,0 +1,74 @@
+# Headless runs
+
+Contract: ADR-0002 (`docs/adr/0002-headless-placement-and-prompt-at-launch.md` in the Ruach source repository). Design: `docs/design/headless-placement-plan.md` in the same repository.
+
+`worker.ts start --placement process` runs an OpenCode (`run --standalone`) or Agy (`-p`) worker without Herdr. The assignment is a file given at launch; the launcher copies it into the run directory, records its SHA-256 and sends one fixed launch instruction naming the copy. No later prompt exists: stdin is closed and native approval prompts cannot be answered, so a worker blocked on one shows up as a stall. A correction means `stop`, then a new run under a new name. Herdr placements keep the no-prompt contract.
+
+The observers below need no Herdr. They never read `HERDR_ENV`, never call `herdr`, never retry, relaunch or fall back, and never remove worktrees, branches or run directories. They read only `run.json`, a 4 KiB log tail, Git, the hand-back file and `/proc/meminfo`.
+
+```sh
+bun scripts/worker.ts status --runs DIR [--name N]... [--stall DUR]
+bun scripts/worker.ts watch  --runs DIR [--journal FILE] [--stall DUR] [--interval DUR] [--timeout DUR] [--name N]...
+bun scripts/worker.ts stop   --runs DIR --name N [--grace DUR]
+```
+
+Durations are integers with a unit `ms|s|m|h`. Defaults: `--stall 10m`, `--interval 5s`, `--grace 10s`, `--journal <runs>/events.json`. The observers are also runnable directly as `bun scripts/observe.ts <command> …`.
+
+## Run directory and record
+
+`<runs>/<name>/` holds `run.json`, `assignment.md`, `output.log` and `private/`. `run.json` (schema_version 1) records name, role, route, kind, model, permissions, `skill_version`, `cli_version`, `supervisor_pid`, `pid`, `pgid`, redacted `argv`, `log`, the assignment source, copy and hash, `handoff`, `budget_ms`, `started_at`, `ended_at`, `exit_code`, `signal`, `end_reason`, `base`, `worktree`, `cwd` and `branch`.
+
+`end_reason` is `exited`, `budget`, `stopped` or `lost`. The supervisor records the end. `stop` records it only when the supervisor is already dead. `status` and `watch` record `lost` when neither the supervisor nor the worker group is alive and no end is recorded. A run recorded in the last 15 seconds with no pid yet is treated as starting. Liveness checks `/proc/<pid>/stat` for the recorded process group, which guards against pid reuse, and requires the supervisor's command line to name `supervise`.
+
+## status
+
+One pass, one JSON object on stdout (`schema_version`, `mem_available_kb`, `runs`, and `journal_events`, the last 20 journal entries) and a short table on stderr. Per run:
+
+| Field | Meaning |
+|---|---|
+| `state` | `running`, `exited` or `lost` |
+| `exit_code`, `end_reason`, `skill_version` | from the record |
+| `elapsed_ms`, `budget_ms`, `over_budget` | `over_budget` also for a budget kill |
+| `log_bytes`, `last_growth_age_ms`, `stalled` | log size, age of the last write, a running run idle longer than `--stall` |
+| `last_line` | last non-empty line of the last 4 KiB, control characters stripped, 200 characters at most |
+| `commits_ahead` | `git rev-list --count base..branch`, or `null` |
+| `handoff` | `{present, path, sha256, validator}`; `validator` is `{ok, codes}` from the handoff validator run with `--repo`, or `"unavailable"` when the sibling `ruach-handoff` skill is not installed |
+
+The last line is the worker's own output, shown unredacted.
+
+## watch
+
+Every `--interval`, `watch` derives events from the same observations and prints exactly one JSON line for the oldest event not yet journaled, then exits 0. The event is persisted (fsync, rename) before it is printed, so a restarted watcher never prints it twice. A watcher killed between persisting and printing loses that print; the event stays in the journal and in `status`.
+
+```json
+{"schema_version":1,"id":"…","type":"exit","name":"w1","at":"…","run":"<run.json>","detail":{}}
+```
+
+| Type | Identity (with runs, name, `started_at`) | Detail |
+|---|---|---|
+| `exit` | end reason, exit code, signal; also for `stopped` and `lost` | those fields |
+| `over-budget` | once per run; a budget kill, or a running run past its budget | `budget_ms`, `elapsed_ms` |
+| `stall` | `log_bytes`; a new stall needs new log growth | `log_bytes`, `last_growth_age_ms` |
+| `hand-back` | file SHA-256; first appearance and every content change | `path`, `sha256`, `validator` |
+
+The journal `<runs>/events.json` is `{schema_version, runs, events:[{id,type,name,created}]}`. A watcher holds `events.json.lock` while it runs. A lock held by a live watcher fails with exit 3. A lock whose recorded pid is not a live watcher is reclaimed, since journal writes are atomic. `--name` limits the watched runs. Forwarding events into the Codex queue is not implemented; `waiting.ts` is unchanged and still serves Herdr workers. Any harness can wake on the exit of `watch`.
+
+## stop
+
+`stop --name N` sends SIGTERM to a live supervisor and waits for it to record the end. Any process left in the group then gets SIGTERM to the whole group, and SIGKILL after `--grace`. It then verifies that no live process has that process group and exits 4 if any survive. It records `stopped` when the supervisor did not. Stopping a run that already ended succeeds and signals only stragglers. A descendant that calls `setsid()` leaves the group and is not tracked.
+
+## Exit codes
+
+| Code | status | watch | stop |
+|---|---|---|---|
+| 0 | report produced | one event printed | group gone, recorded |
+| 2 | usage, unknown run | usage, unknown run | usage, unknown run |
+| 3 | runs directory unreadable | journal held by a live watcher | permission denied on signal |
+| 4 | invalid record | journal unreadable or not writable | processes survive SIGKILL |
+| 5 | none | `--timeout` elapsed, or every selected run has ended and all its events are journaled | none |
+
+Diagnostics go to stderr as `code: message`, and exits other than 0 and 5 also print a JSON diagnostic on stdout.
+
+## Consumer version pinning
+
+The skill version is in `package.json` (0.3.0 adds the observers). `skill_version` is in every run record and `status` row. Consumers install a release snapshot with `install.ts --version` and pass `--require-version 0.3.0` from their wrapper so a stale installed skill fails before launch. Adopting this in a consumer repository is that consumer's work.

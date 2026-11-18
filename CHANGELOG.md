@@ -4,6 +4,8 @@ Repository releases use Semantic Versioning and annotated `vMAJOR.MINOR.PATCH` G
 
 ## Unreleased
 
+- Adds headless observers to the `ruach-herdr` skill (0.3.0): `worker.ts status`, `watch` and `stop` for runs started with `--placement process`, and the [headless runs reference](skills/ruach-herdr/references/headless.md). They read only run records, log tails, Git state, hand-back files and `/proc`, never need Herdr, and `stop` ends the whole process group. `watch` persists each event before printing it, one per invocation, so a restarted watcher never repeats one. Moves the journal helpers (`hash`, `save`, `claim`) from `waiting.ts` into `journal.ts` unchanged. [ADR-0002](docs/adr/0002-headless-placement-and-prompt-at-launch.md) is accepted; the Herdr placements and the Codex-queue continuation are unchanged. Not released or tagged.
+
 ## 0.7.1 — 2026-10-26
 
 - Simplifies compact coordination: reuse the existing worker and brief for bounded follow-ups, including separately gated delivery after independent review and target authorization. Clarifications and startup acknowledgements need no engineering completion report.
