@@ -1,0 +1,14 @@
+# Assignment headless/architect-1 (role: architect)
+
+Task: design headless worker placement plus `status`, `watch`, `stop` for the ruach-herdr skill, and decide the open contract point in an ADR. Design only; do not implement code.
+
+Source request (read in full, it is the requirement): /opt/dev/snakeexp/.orchestra/briefs/RUACH-HEADLESS.md. Read only; never write under /opt/dev/snakeexp. Do not touch global harness settings.
+
+Workspace: your worktree (branch ruach/<your-name>). Repo AGENTS.md, CONTRIBUTING.md and docs/adr/0001-source-and-consumer-ownership.md apply. Run `bun install --frozen-lockfile` in skills/ruach-herdr if needed. Host is shared: no heavy test runs.
+
+Deliverables (commit them):
+1. `docs/adr/0002-headless-placement-and-prompt-at-launch.md`. Decide: the launcher contract says "sends no task prompt" while headless CLIs (`opencode run`, `agy -p`) need the prompt at start. Choose and justify one resolution (e.g. headless `process` placement takes an assignment file/text at launch as a distinct, explicit contract while Herdr placements keep no-prompt). State consequences, what stays unchanged (Herdr placements, no automatic retry/fallback/route change, no merges), and which docs/SKILL.md statements must be amended.
+2. `docs/design/headless-placement-plan.md`: bounded plan covering: CLI surface (`worker.ts start --placement process`, `status`, `watch`, `stop`, flag names, exit codes); run-record schema and location (name, role, kind/model/effort, pid/pgid, redacted argv, log path, start/end, exit code, base SHA, worktree, branch); native non-interactive command construction per supported kind (at least opencode run and agy -p, using existing route resolution and exact variants/slugs; say what happens for kinds without a headless mode); process-group start, wall-clock budget, stdin closed, stop killing the whole group with no orphans; status fields (alive/exited, elapsed vs budget, last log growth age and last line, commits ahead of base, hand-back presence and ruach-handoff validator result, MemAvailable); watch semantics (first new event, one JSON line, exit 0; events exit/stall/over-budget/hand-back; event identity reused from the existing waiting journal so restarts do not duplicate; Codex-queue sink stays optional); no Herdr dependency (HERDR_ENV unset); consumer version pinning of the installed skill; test plan with fake CLIs following the existing tests/fixtures pattern; live-smoke plan; split of work into at most 2-3 implementer units with file ownership (note worker.ts/waiting.ts size; prefer new modules); risks.
+Read existing code as needed: skills/ruach-herdr/scripts/{worker,waiting,process,routing,contracts}.ts, references/waiting.md, tests/.
+
+Keep it concise. Write a handoff per skills/ruach-handoff (use its template and run its validator on your report) at docs/reports/headless/architect-1.md, committed with the deliverables. Do not merge or push.
