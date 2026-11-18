@@ -28,3 +28,6 @@ State: awaiting-workers
 
 ## Update (review-1 handled)
 - review-1 (889ca5e on ruach/headless-review): changes requested on bf40173. Blocking: B1 (stale pgid/pid trust, reproduced), D1 (just check fails at 8adc557 on handoff link). Optional O1-O5. Disposition: handled; correction outcome B1/D1 cycle 1 of 2 -> impl-a-3 sent to headless-impl-a. Re-review required on the updated revision. headless-review session kept for re-review.
+
+## Update (correction cycle 1 done)
+- impl-a-3 handled: candidate/tested 003d75e (HEAD 9c755d2 handoff), B1/D1 closed per report; tests 359/101, just check, release-check pass. Correction cycle 1 of 2 used for B1/D1. review-2 assigned to headless-review (re-review of 003d75e).
