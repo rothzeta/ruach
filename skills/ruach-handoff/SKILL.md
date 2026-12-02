@@ -83,7 +83,9 @@ Only report revisions that already exist and can be resolved. The responsible wo
 All top-level fields ending in `_revision` or `_baseline`, also `revision`,
 `baseline`, and `destination_before`, are nonempty Git commit references and are
 checked. Record revisions in those fields rather than burying them in prose or
-artifact strings. Symbolic refs and commit-resolving tags are accepted. Resolution
+artifact strings. Symbolic refs and commit-resolving tags are accepted. An unquoted
+short SHA that YAML would read as a number (`55850236`, `1234e56`) is checked as
+written; an explicitly tagged or non-scalar value is still a type error. Resolution
 uses explicit `--repo` or Git discovery from the report's real directory, including
 its own worktree; it never uses the caller's cwd or Git environment overrides.
 Without revisions or `--repo`, a report need not live in Git. An unavailable

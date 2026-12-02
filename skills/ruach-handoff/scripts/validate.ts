@@ -37,12 +37,13 @@ if (!report) fail(2, "USAGE", "/argv", usage);
 let parseDocument: typeof import("yaml").parseDocument;
 let visit: typeof import("yaml").visit;
 let isScalar: typeof import("yaml").isScalar;
+let isMap: typeof import("yaml").isMap;
 let Ajv: typeof import("ajv").default;
 try {
   // Bun can auto-install bare imports; require the documented local install first.
   await Promise.all(["yaml", "ajv"].map(name =>
     readFile(new URL(`../node_modules/${name}/package.json`, import.meta.url), "utf8")));
-  ({ parseDocument, visit, isScalar } = await import("yaml"));
+  ({ parseDocument, visit, isScalar, isMap } = await import("yaml"));
   ({ default: Ajv } = await import("ajv"));
 } catch {
   fail(2, "DEPENDENCY_UNAVAILABLE", "/dependencies", "Run bun install --frozen-lockfile in the skill directory.");
@@ -103,6 +104,16 @@ visit(doc, {
   },
 });
 if (diagnostics.length) finish(1);
+// Git revisions are names, not numbers: YAML types an unquoted short SHA such as 55850236 or
+// 1234e56 as a number. Read untagged plain top-level revision values from their source text.
+const revisionField = /(^|_)(revision|baseline)$|^destination_before$/;
+if (isMap(doc.contents)) {
+  for (const { key, value } of doc.contents.items) {
+    if (isScalar(key) && typeof key.value === "string" && revisionField.test(key.value)
+      && isScalar(value) && value.type === "PLAIN" && !value.tag && value.source !== undefined
+      && (typeof value.value === "number" || typeof value.value === "bigint")) value.value = value.source;
+  }
+}
 let data: Record<string, unknown>;
 try {
   data = doc.toJS({ maxAliasCount: 100 });
@@ -119,7 +130,7 @@ if (!validate(data)) {
   finish(1);
 }
 
-const supplied = Object.entries(data).filter(([field]) => /(^|_)(revision|baseline)$|^destination_before$/.test(field));
+const supplied = Object.entries(data).filter(([field]) => revisionField.test(field));
 if (repoArg !== undefined || supplied.length) {
   // Invocation Git environment must not redirect discovery to the caller's repository.
   const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith("GIT_")));

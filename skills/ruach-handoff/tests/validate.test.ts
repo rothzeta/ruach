@@ -205,6 +205,26 @@ describe("repository and revision contract", () => {
     expect(run([file(minimal + `\ntested_revision: ${tree}`, repo)]).exit).toBe(1);
     expect(run([file(minimal + "\ntested_revision: --help", repo)]).exit).toBe(1);
   }, 2_000 * 11);
+  test("unquoted number-shaped revisions resolve from their source text; other numbers still fail", () => {
+    const repo = repository();
+    const sha = git(repo, "rev-parse", "HEAD");
+    // YAML types these plain scalars as an integer, a float and a leading-zero integer.
+    for (const name of ["55850236", "1234e56", "0012345"]) git(repo, "tag", name);
+    const result = run([file(minimal + "\ncandidate_revision: 55850236\ntested_revision: 1234e56\nsource_baseline: 0012345", repo)]);
+    expect(result.json.diagnostics).toEqual([]);
+    expect(result.exit).toBe(0);
+    expect(result.json.revisions).toEqual([
+      { path: "/candidate_revision", resolved: sha },
+      { path: "/tested_revision", resolved: sha },
+      { path: "/source_baseline", resolved: sha },
+    ]);
+    const wrong = run([file(minimal.replace("task: example", "task: 17") + "\ncandidate_revision: 55850236", repo)]);
+    expect(wrong.exit).toBe(1);
+    expect(wrong.json.diagnostics).toContainEqual({ code: "FIELD_TYPE", path: "/task", message: expect.any(String) });
+    expect(wrong.json.diagnostics.map((d: any) => d.path)).not.toContain("/candidate_revision");
+    invalid(minimal + "\ntested_revision: true", "FIELD_TYPE", "/tested_revision");
+    invalid(minimal + '\ntested_revision: !!int "55850236"', "FIELD_TYPE", "/tested_revision");
+  }, 2_000 * 4);
   test("evidence-only successor and report written before its creating commit", () => {
     const repo = repository();
     const tested = git(repo, "rev-parse", "HEAD");

@@ -4,6 +4,8 @@ Repository releases use Semantic Versioning and annotated `vMAJOR.MINOR.PATCH` G
 
 ## Unreleased
 
+- The handoff validator accepts unquoted revision values that YAML types as numbers, such as the all-digit short SHA `55850236` or the float-shaped `1234e56`, by checking the untagged plain scalar's source text. Previously such valid reports failed with `FIELD_TYPE`. Other fields, explicitly tagged values and non-scalar revisions keep their type errors. A regression test covers integer, float and leading-zero forms.
+
 ## 0.7.1 — 2026-10-26
 
 - Simplifies compact coordination: reuse the existing worker and brief for bounded follow-ups, including separately gated delivery after independent review and target authorization. Clarifications and startup acknowledgements need no engineering completion report.
