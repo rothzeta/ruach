@@ -1,22 +1,41 @@
 # Ruach roadmap
 
-Backlog reconciled **2026-10-26** after publication of **0.7.0**, preserving earlier [RAMEC proposal](design/0.4-suggestions-from-ramec-orchestration.md) dispositions. This is the single planning list; proposals and historical reports supply evidence, not additional queues. IDs identify outcomes, not automatic execution authority.
+Backlog reconciled **2026-12-02** after an independent [review of 0.7.1](reports/review-2026-12-02.md), preserving the 2026-10-26 reconciliation and earlier [RAMEC proposal](design/0.4-suggestions-from-ramec-orchestration.md) dispositions. This is the single planning list; proposals and historical reports supply evidence, not additional queues. IDs identify outcomes, not automatic execution authority.
 
-Current state: **0.7.0 is published and installed**. Tags `v0.7.0` and `ruach--v0.7.0` identify `e37645b`; main `9ab0f94` adds portable historical-evidence links with identical managed roles and skills. [Hosted CI passed](https://github.com/rothzeta/ruach/actions/runs/40321383891) on main: 529 tests, native-smoke packet 14, coordination packet 10 and all three dependency audits. Delivery and the existing shared-skills/plugin update were independently verified; task workspaces and worktrees were released.
+Current state: **0.7.1 is published** at `a66f7b8` and pinned by three consumers. The only later code, headless process placement (`ruach/headless-impl-a`, 2026-11-18), is reviewed but unmerged pending a live smoke run and the owner's merge decision. The handoff validator revision-typing fix (review Q1, `4718d2a`) is on main as unreleased work. Further supervision work waits for the Paseo trial (see [0.8](#08--land-and-fix)).
 
-The six C1–C5 skills, Tester, specimens, Codex/Bash launch correction and source-reviewed Agy preparation are included. MQ-F01's bounded disposable music correction/retest loop is closed using separate [source review](reports/c1-c5/music-fix-review.md) and [original Tester evidence](reports/c1-c5/music-retest.md). C1 independent council execution, C2 actual native advisory validation, broader native parity and real-consumer criteria remain open. Source, packet and CI checks do not establish those behaviors. Earlier OpenCode smoke/Enoch/authorization acceptance and resume/ambiguity failures remain dated evidence.
+The 0.7.0 description below remains accurate for that release: six C1–C5 skills, Tester, specimens, Codex/Bash launch correction and source-reviewed Agy preparation are included. MQ-F01's bounded disposable music correction/retest loop is closed using separate [source review](reports/c1-c5/music-fix-review.md) and [original Tester evidence](reports/c1-c5/music-retest.md). C1 independent council execution, C2 actual native advisory validation, broader native parity and real-consumer criteria remain open. Source, packet and CI checks do not establish those behaviors. Earlier OpenCode smoke/Enoch/authorization acceptance and resume/ambiguity failures remain dated evidence. [Hosted CI passed](https://github.com/rothzeta/ruach/actions/runs/40321383891) at `9ab0f94`: 529 tests, native-smoke packet 14, coordination packet 10 and all three dependency audits.
+
+## 0.8 — land and fix
+
+Adopted from the [2026-12-02 review](reports/review-2026-12-02.md), which keeps the evidence and citations. 0.8 lands stranded work and fixes problems that downstream use revealed; it adds no new supervision feature. Steps are ordered; each still needs its own assignment and verification.
+
+| Step | Outcome | Evidence | Size / state |
+| --- | --- | --- | --- |
+| 1 | Validator reads unquoted number-shaped revisions (`55850236`, `1234e56`) by their source text, with regressions and a `SKILL.md` note | Review Q1 | **Done** in `4718d2a` (unreleased) |
+| 2 | Land headless placement: one approved OpenCode live smoke against a scratch repository, then merge `ruach/headless-impl-a` with its evidence branches `ruach/headless-review` and `ruach/ruach-coordinator`; ship with Agy process placement disabled | Review "Stranded work" | Half a day, one paid run; needs owner approval and merge decision |
+| 3 | Bound the Coordinator record: live record holds current state, open decisions and active resources; closed units move to an archive file; drop byte-check and cleanup narration from the [task record specimen](examples/task-record.md) and Coordinator role; state whether records are committed. Check with one resume case in `evals/ruach-coordination` | Review G1 | One to two days, mostly instruction text |
+| 4 | Ship a `ruach` consumer wrapper with the snapshot install, replacing per-consumer launch glue; resolve the default worktree root from the main checkout (`--git-common-dir`) so workers launched from worktrees do not nest | Review G2, Q2 | One day including tests |
+| 5 | Reconcile this roadmap around 0.8 and prune: close R1 with the consumers as evidence; delete the six merged branches; tag or bundle, then remove the eight docs-only 0.7.0 evidence branches; move `docs/reports` and `docs/assignments` history out of the working tree | Review Q6, roadmap state | Half a day |
+| 6 | Optional: format the dense adapter code and remove the `dsh`/`omp`/`goose` stub adapters | Review Q5 | Half a day |
+
+**Paseo dependency.** An external supervisor, Paseo, is under trial for completion and permission events pushed to the lead, quota-aware routing, cross-host spawn and cleanup, and dashboards. Ruach does not build these (see [boundaries](#boundaries-and-source-reconciliation)). Headless `status`/`watch`/`stop` is the last supervision feature to land before the trial is decided. Until then, do not build Codex-queue forwarding of headless events, a Claude continuation for external waiting, or the [multi-machine](design/multi-machine-opus.md) `--machine` design.
+
+**Parked or dropped by the review.** C2 Agy (exact 1.4.7 pin unusable on current hosts, plus a recorded Terms-of-Service block); the `dsh`/`omp`/`goose` stubs; M1; the R4–R7 native behavioral-proof gates, since live consumers are better evidence than more packets; D1–D3 unless a consumer asks. Their sections below remain as dated evidence and reopening conditions, not active queues.
+
+**Known limits not scheduled for 0.8.** External waiting continues only a Codex coordinator (review Q4); Claude coordinators use a background Herdr wait. R2's replacement-ref boundary stays documented, not fixed.
 
 ## Priorities and sequencing
 
 | Order | Packages | Outcome |
 | --- | --- | --- |
-| Released | C1–C5 source | 0.7.0 published and installed; preserve the distinct live capability and evidence gaps |
-| Existing guidance/evidence | R4–R7 | Preserve 0.6.1 source improvements and the dated preparation docket; remaining behavioral/combined gates need their own evidence |
-| Evidence follow-ups | R1, R3; R2 live boundary | Hosted green recorded; obtain missing behavioral/consumer evidence and preserve the replacement-ref limitation |
+| Next | [0.8 land and fix](#08--land-and-fix) | Validator fix done; land headless, bound the Coordinator record, ship the consumer wrapper and flat worktrees, prune |
+| Released | C1–C5 source | 0.7.0/0.7.1 published; preserve the distinct live capability and evidence gaps |
+| Parked | R4–R7 native/behavioral gates, M1, C2, D1–D3 | Guidance and packets stay; reopen only for a consumer need or the Paseo trial outcome |
+| Evidence follow-ups | R1, R3; R2 live boundary | R1 closes with consumer evidence in 0.8 step 5; R3 continues as the step 3 record diet; preserve the replacement-ref limitation |
 | Capability execution | C1, C3–C5 | Council boundary held; Codex/Bash transport accepted; bounded disposable music feedback loop closed, prototype findings-only coverage retained |
-| Conditional companion | C2 | Corrected Agy source reviewed; linked launch preflight passed its metadata boundary, session closed at cleanup, actual native advisory unproved |
-| Measurement | M1 | Establish whether the workflow earns its overhead; prepare cases early, run after R1 |
-| Decisions / later | D1–D3 and parked proposals | Resolve packaging choices separately; expand from demonstrated need |
+
+The paragraph below records the 2026-10-26 sequencing rationale; the 0.8 section above supersedes its order.
 
 R1–R3's source changes are released; their remaining evidence gaps stay separate from wave-2 preparation. R4/R5 use R3's resource record; R6/R7 can proceed independently with coordinated edits to shared files. Council uses R3's decision/assignment record and R5's waiting guidance. Runtime QA uses the bugfix path; hunt follows once findings can be reproduced and corrected. Every 0.3.x improvement need not ship before any 0.4 work starts.
 
@@ -184,6 +203,8 @@ Strengthen Librarian packets for query without writes, standalone lint, repeated
 | Separate decision/ledger/merge-queue/UI-budget skills; design/measurement workflows | Absorbed into R3/R6/C4. Extract only if completed tasks demonstrate a missing reusable boundary. |
 | Analyst/designer/domain roles | Consumer-declared first; add Analyst only if council reveals a gap Architect cannot fill. |
 | Other adapters/specialist techniques | Concrete execution need only; reuse external domain/framework skills. Gemini remains C2. |
+| C2 Agy, `dsh`/`omp`/`goose` stubs | Parked by the [2026-12-02 review](reports/review-2026-12-02.md): exact-version pin fails on current hosts and automated use hit a Terms-of-Service block; stubs only fail. Remove stubs in 0.8 step 6; reopen Agy only with a supported version and allowed automated use. |
+| Supervision: event forwarding, Claude waiting continuation, multi-host | Held for the Paseo trial; Ruach keeps launch preparation and local headless observers only. |
 
 After 0.4, pause catalog expansion and prioritize recurring friction recorded on real projects.
 
